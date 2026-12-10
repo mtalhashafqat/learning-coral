@@ -1,0 +1,199 @@
+{
+  "App": {
+    "name": "Learning Coral",
+    "description": "The Learning Coral app for schools, teachers, students and parents.",
+    "skipToContent": "Skip to content"
+  },
+  "Common": {
+    "loading": "Loading…"
+  },
+  "Nav": {
+    "label": "Main",
+    "home": "Home"
+  },
+  "Footer": {
+    "label": "Legal",
+    "copyright": "© Learning Coral",
+    "cookies": "Cookies"
+  },
+  "Theme": {
+    "label": "Change theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Same as device"
+  },
+  "UserMenu": {
+    "open": "Open account menu",
+    "changePassword": "Change password",
+    "signOut": "Sign out"
+  },
+  "Auth": {
+    "fields": {
+      "displayName": "Your name",
+      "email": "Email",
+      "password": "Password",
+      "passwordHint": "At least {min} characters, with upper and lower case letters and a number."
+    },
+    "signIn": {
+      "title": "Sign in",
+      "description": "Welcome back. Sign in with your email and password.",
+      "submit": "Sign in",
+      "forgotPassword": "Forgot your password?",
+      "noAccount": "Create an account"
+    },
+    "signUp": {
+      "title": "Create your account",
+      "description": "One account works for every school you belong to.",
+      "submit": "Create account",
+      "haveAccount": "Already have an account? Sign in",
+      "privacy": "We store only what we need to run your account. See <link>how we use cookies</link>."
+    },
+    "forgotPassword": {
+      "title": "Reset your password",
+      "description": "Enter your email and we'll send you a link to choose a new password.",
+      "submit": "Send reset link",
+      "back": "Back to sign in"
+    },
+    "checkEmail": {
+      "title": "Check your email",
+      "description": "We've sent you a link. Open it on this device to continue. It can take a minute to arrive, so check your spam folder too.",
+      "back": "Back to sign in"
+    }
+  },
+  "Account": {
+    "password": {
+      "title": "Change your password",
+      "description": "Choose a new password for your account.",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password",
+      "submit": "Save password",
+      "done": "Back to home"
+    }
+  },
+  "Forms": {
+    "invalidCredentials": "That email and password don't match an account.",
+    "emailNotConfirmed": "Please confirm your email first. Check your inbox for the link.",
+    "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
+    "somethingWentWrong": "Something went wrong. Please try again.",
+    "resetLinkSent": "If an account uses that email, a reset link is on its way.",
+    "passwordUpdated": "Your password has been changed.",
+    "reauthenticate": "For your security, please sign in again before changing your password.",
+    "linkInvalid": "That link is invalid or has expired. Please request a new one.",
+    "signInFirst": "Please sign in first.",
+    "inviteNotFound": "We couldn't find this invitation. Ask for a new link.",
+    "inviteUsed": "This invitation has already been used.",
+    "inviteRevoked": "This invitation was withdrawn. Ask for a new link.",
+    "inviteExpired": "This invitation has expired. Ask for a new link.",
+    "inviteWrongEmail": "This invitation was sent to a different email address. Sign in with that email to accept it.",
+    "inviteInstitutionInactive": "This institution isn't active at the moment."
+  },
+  "Validation": {
+    "required": "This field is required.",
+    "emailInvalid": "Enter a valid email address.",
+    "nameTooShort": "Enter at least 2 characters.",
+    "nameTooLong": "Use 100 characters or fewer.",
+    "passwordTooShort": "Use at least 10 characters.",
+    "passwordTooLong": "Use 72 characters or fewer.",
+    "passwordNeedsLower": "Add a lower case letter.",
+    "passwordNeedsUpper": "Add an upper case letter.",
+    "passwordNeedsDigit": "Add a number.",
+    "passwordsDontMatch": "The passwords don't match.",
+    "passwordSameAsOld": "Choose a password you haven't used here before."
+  },
+  "Home": {
+    "welcome": "Welcome, {name}",
+    "intro": "Here are the institutions you belong to.",
+    "institutions": "Your institutions",
+    "yourRoles": "Your roles",
+    "empty": {
+      "title": "You're not part of an institution yet",
+      "body": "Ask your school, college or university for an invitation link. Once you accept it, it shows up here."
+    },
+    "noAccess": {
+      "title": "You don't have access here",
+      "body": "Your account isn't a member of this institution. If you think it should be, ask them for an invitation."
+    },
+    "joined": "You've joined {name}."
+  },
+  "Roles": {
+    "owner": "Owner",
+    "admin": "Admin",
+    "teacher": "Teacher",
+    "parent": "Parent",
+    "student": "Student"
+  },
+  "InstitutionKinds": {
+    "school": "School",
+    "college": "College",
+    "university": "University",
+    "other": "Institution"
+  },
+  "Invite": {
+    "title": "Your invitation",
+    "missing": "Open the invitation link from your email to continue. Links work for a limited time.",
+    "needsAccount": "Sign in or create an account with the email address the invitation was sent to.",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "signedInAs": "You're signed in as {email}. Accept to join the institution that invited you.",
+    "accept": "Accept invitation"
+  },
+  "CookieConsent": {
+    "title": "Cookies",
+    "body": "We use essential cookies to keep you signed in and secure. Optional cookies, such as analytics, stay off unless you allow them.",
+    "learnMore": "Learn more",
+    "essentialOnly": "Essential only",
+    "acceptAll": "Allow optional cookies",
+    "settings": "Cookie settings"
+  },
+  "CookiesPage": {
+    "title": "Cookies and browser storage",
+    "intro": "This is everything the Learning Coral app stores in your browser. All of it is strictly necessary for the service you asked for, so it doesn't need your consent.",
+    "caption": "Cookies and browser storage used by the app",
+    "columns": {
+      "name": "Name",
+      "purpose": "Purpose",
+      "duration": "How long",
+      "category": "Category"
+    },
+    "essential": "Essential",
+    "rows": {
+      "session": {
+        "name": "sb-…-auth-token",
+        "purpose": "Keeps you signed in.",
+        "duration": "Until you sign out"
+      },
+      "invite": {
+        "name": "lc_invite",
+        "purpose": "Remembers an invitation while you sign in or create an account.",
+        "duration": "1 hour"
+      },
+      "consent": {
+        "name": "lc_consent",
+        "purpose": "Remembers your cookie choice.",
+        "duration": "180 days"
+      },
+      "theme": {
+        "name": "theme (local storage)",
+        "purpose": "Remembers light or dark mode.",
+        "duration": "Until you clear it"
+      }
+    },
+    "optional": "We don't use optional cookies yet. If we add any, such as analytics, they will stay off until you allow them in Cookie settings."
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "body": "The page you're looking for doesn't exist or has moved.",
+    "home": "Go to home"
+  },
+  "Error": {
+    "title": "Something went wrong",
+    "body": "We couldn't load this page. Please try again.",
+    "reference": "Reference: {digest}",
+    "retry": "Try again"
+  },
+  "GlobalError": {
+    "title": "Something went wrong",
+    "body": "The app couldn't load. Please try again.",
+    "retry": "Try again"
+  }
+}

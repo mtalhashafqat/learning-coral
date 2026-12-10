@@ -283,13 +283,23 @@
       //   "sender_name": "Admin"
       // },
 
-      // Uncomment to customize email template
-      // "template": {
-      //   "invite": {
-      //     "subject": "You have been invited",
-      //     "content_path": "./supabase/templates/invite.html"
-      //   }
-      // },
+      // Email links point at the web app's /auth/confirm with a token hash, so the server
+      // verifies them (works across devices, unlike the PKCE code flow). The hosted project
+      // needs the same templates: see docs/auth.md.
+      "template": {
+        "confirmation": {
+          "subject": "Confirm your Learning Coral account",
+          "content_path": "./supabase/templates/confirmation.html"
+        },
+        "recovery": {
+          "subject": "Reset your Learning Coral password",
+          "content_path": "./supabase/templates/recovery.html"
+        },
+        "email_change": {
+          "subject": "Confirm your new email address",
+          "content_path": "./supabase/templates/email_change.html"
+        }
+      },
 
       // Uncomment to customize notification email template
       // "notification": {
