@@ -34,6 +34,23 @@ jobs:
       - name: Audit dependencies for known vulnerabilities
         run: pnpm audit --prod --audit-level high
 
+  database:
+    # Applies every migration to a throwaway Postgres and runs the pgTAP tests in supabase/tests.
+    if: github.repository == 'mtalhashafqat/learning-coral'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.6.0
+      - name: Start the local database and apply migrations
+        run: supabase db start
+      - name: Run database tests
+        run: supabase test db
+      - name: Lint database functions
+        run: supabase db lint --level warning --fail-on warning
+
   secret-scan:
     if: github.repository == 'mtalhashafqat/learning-coral'
     runs-on: ubuntu-latest
