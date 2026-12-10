@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import { allRoutesSecurityHeaders } from "@lc/config/security-headers";
 
 const nextConfig: NextConfig = {
+  transpilePackages: ["@lc/ui"],
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
