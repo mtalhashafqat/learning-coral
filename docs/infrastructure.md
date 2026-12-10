@@ -19,6 +19,8 @@
 | Supabase | Postgres, Auth, Storage                     | eu-central-1 (Frankfurt)      |
 | Expo/EAS | Mobile builds (later)                       | –                             |
 
+Deployments are behind Vercel Authentication (only team members can open them) until we add custom domains.
+
 Vercel Hobby is fine while building. Before Learning Coral is used commercially, move to Vercel Pro
 (Hobby is for non-commercial use) and Supabase Pro (backups, no auto-pausing).
 
