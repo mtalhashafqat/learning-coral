@@ -1,0 +1,10 @@
+{
+  "name": "@lc/config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./security-headers": "./security-headers.mjs",
+    "./tsconfig.base.json": "./tsconfig.base.json"
+  }
+}

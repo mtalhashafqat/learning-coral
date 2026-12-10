@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Only these dependencies may run install scripts (supply-chain hardening).
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+
+# Don't install versions published in the last 24 hours (protects against hijacked releases).
+minimumReleaseAge: 1440

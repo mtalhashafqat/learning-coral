@@ -1,0 +1,61 @@
+name: Mirror
+
+# Keeps the backup copies identical to this repository: every branch, tag and deletion.
+# Each target needs a write-enabled deploy key; its private half goes in this repo's secrets.
+on:
+  push:
+  delete:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror
+  cancel-in-progress: false
+
+jobs:
+  intravar:
+    if: github.repository == 'mtalhashafqat/learning-coral'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Push all branches and tags to intravar/learning-coral
+        env:
+          DEPLOY_KEY: ${{ secrets.INTRAVAR_DEPLOY_KEY }}
+        run: |
+          if [ -z "$DEPLOY_KEY" ]; then echo "::warning::INTRAVAR_DEPLOY_KEY is not set; skipping mirror"; exit 0; fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/mirror_key && chmod 600 ~/.ssh/mirror_key
+          ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts
+          git fetch --prune origin '+refs/heads/*:refs/remotes/origin/*' '+refs/tags/*:refs/tags/*'
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/mirror_key -o IdentitiesOnly=yes"
+          git push --prune git@github.com:intravar/learning-coral.git \
+            '+refs/remotes/origin/*:refs/heads/*' '^refs/remotes/origin/HEAD' '+refs/tags/*:refs/tags/*'
+          rm -f ~/.ssh/mirror_key
+
+  bitbucket:
+    # Enable by adding a BITBUCKET_DEPLOY_KEY secret and a BITBUCKET_REPO variable (workspace/repo).
+    if: github.repository == 'mtalhashafqat/learning-coral' && vars.BITBUCKET_REPO != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Push all branches and tags to Bitbucket
+        env:
+          DEPLOY_KEY: ${{ secrets.BITBUCKET_DEPLOY_KEY }}
+          BITBUCKET_REPO: ${{ vars.BITBUCKET_REPO }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/mirror_key && chmod 600 ~/.ssh/mirror_key
+          ssh-keyscan -t ed25519,rsa bitbucket.org >> ~/.ssh/known_hosts
+          git fetch --prune origin '+refs/heads/*:refs/remotes/origin/*' '+refs/tags/*:refs/tags/*'
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/mirror_key -o IdentitiesOnly=yes"
+          git push --prune "git@bitbucket.org:${BITBUCKET_REPO}.git" \
+            '+refs/remotes/origin/*:refs/heads/*' '^refs/remotes/origin/HEAD' '+refs/tags/*:refs/tags/*'
+          rm -f ~/.ssh/mirror_key

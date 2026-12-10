@@ -1,0 +1,43 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# builds
+.next/
+out/
+dist/
+build/
+.expo/
+web-build/
+*.tsbuildinfo
+next-env.d.ts
+expo-env.d.ts
+
+# tooling
+.turbo/
+.vercel/
+coverage/
+
+# env files: never commit real values; only the documented examples
+.env
+.env.*
+!.env.example
+
+# native builds (Expo generates these)
+apps/mobile/ios/
+apps/mobile/android/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+
+# Supabase local state
+supabase/.branches/
+supabase/.temp/
+
+# OS / editors
+.DS_Store
+*.log
+.idea/
