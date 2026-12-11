@@ -11,6 +11,7 @@ import {
 } from "@/lib/invite-cookie";
 import type { FormState } from "@lc/core/lib/forms";
 import { createClient } from "@lc/core/lib/supabase/server";
+import { homeDestination } from "@/lib/destination";
 
 /**
  * Keeps the token from an invitation link while the person signs in or signs up. The link puts
@@ -58,5 +59,9 @@ export async function acceptInvite(): Promise<AcceptInviteState> {
     .select("slug")
     .eq("id", data.institution_id)
     .single();
-  redirect(institution ? tenantUrl(urlConfig(), institution.slug, "/?joined=1") : "/continue");
+  // An absolute address in the school app, which the browser opens as a page. (A redirect to a
+  // route handler here, like /continue, would be fetched in the background instead.)
+  redirect(
+    institution ? tenantUrl(urlConfig(), institution.slug, "/?joined=1") : await homeDestination(),
+  );
 }

@@ -16,6 +16,7 @@ import { FieldGroup } from "@lc/ui/components/field";
 import { FormMessage } from "@lc/core/components/forms/form-message";
 import { SubmitButton } from "@lc/core/components/forms/submit-button";
 import { TextField } from "@lc/core/components/forms/text-field";
+import { useFullPageRedirect } from "@lc/core/components/forms/use-full-page-redirect";
 import { initialFormState } from "@lc/core/lib/forms";
 import { signIn } from "../actions";
 
@@ -23,6 +24,7 @@ export function SignInForm() {
   const t = useTranslations("Auth");
   const params = useSearchParams();
   const [state, action] = useActionState(signIn, initialFormState);
+  useFullPageRedirect(state);
   const linkError = params.get("error") === "link";
 
   return (

@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { safeNextPath } from "@lc/core/lib/safe-redirect";
 import { updateSession } from "@lc/core/lib/supabase/proxy";
 import { isGuestOnlyPath, isPublicPath } from "@/lib/routes";
+import { here } from "@/lib/here";
 
 /**
  * Runs before every page of the sign-in app: refreshes the Supabase session and sends people to
@@ -13,16 +14,16 @@ export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
   if (!signedIn && !isPublicPath(pathname)) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/sign-in";
-    url.search = pathname === "/" ? "" : `?next=${encodeURIComponent(pathname + search)}`;
+    const url = here(
+      pathname === "/" ? "/sign-in" : `/sign-in?next=${encodeURIComponent(pathname + search)}`,
+    );
     return redirectWithCookies(url, response);
   }
 
   // Signed in already: no sign-in form, straight on (to `next` if it was given, e.g. a handoff).
   if (signedIn && isGuestOnlyPath(pathname)) {
     const next = safeNextPath(request.nextUrl.searchParams.get("next"), "/continue");
-    return redirectWithCookies(new URL(next, request.url), response);
+    return redirectWithCookies(here(next), response);
   }
 
   return response;

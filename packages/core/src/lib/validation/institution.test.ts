@@ -59,3 +59,13 @@ describe("creating an institution", () => {
     expect(slugProblem(slug)).toBe(problem);
   });
 });
+
+describe("time zones", () => {
+  it("lists UTC and maps browser spellings of it", async () => {
+    const { normalizeTimeZone, timeZoneOptions, isTimeZone } = await import("../countries");
+    expect(timeZoneOptions()).toContain("UTC");
+    expect(normalizeTimeZone("Etc/UTC")).toBe("UTC");
+    expect(normalizeTimeZone("Asia/Karachi")).toBe("Asia/Karachi");
+    expect(isTimeZone("UTC")).toBe(true);
+  });
+});

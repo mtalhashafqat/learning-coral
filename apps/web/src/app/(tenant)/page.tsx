@@ -11,8 +11,9 @@ import { idUrl, urlConfig } from "@lc/core/lib/urls";
 import { getTenantSlug } from "@/lib/tenant-context";
 
 export default async function HomePage({ searchParams }: PageProps<"/">) {
+  // Reading the session first makes this request-time, before any environment is read.
+  const user = await requireUser(() => redirect(idUrl(urlConfig(), "/continue")));
   const config = urlConfig();
-  const user = await requireUser(() => redirect(idUrl(config, "/continue")));
   const tenant = await getTenantSlug();
   if (!tenant) redirect(idUrl(config, "/continue"));
 

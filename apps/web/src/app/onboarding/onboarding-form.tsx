@@ -25,6 +25,7 @@ import { ComboboxField, type ComboboxOption } from "@lc/core/components/forms/co
 import { FormMessage } from "@lc/core/components/forms/form-message";
 import { SubmitButton } from "@lc/core/components/forms/submit-button";
 import { TextField } from "@lc/core/components/forms/text-field";
+import { normalizeTimeZone } from "@lc/core/lib/countries";
 import { initialFormState } from "@lc/core/lib/forms";
 import { SLUG_MAX_LENGTH, slugify } from "@lc/core/lib/slug";
 import { Constants } from "@lc/core/lib/supabase/database.types";
@@ -34,7 +35,7 @@ const KINDS = Constants.public.Enums.institution_kind;
 const CHECK_DELAY_MS = 400;
 
 const subscribeNever = () => () => {};
-const browserTimeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
+const browserTimeZone = () => normalizeTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
 const noTimeZone = () => "";
 
 type Props = {
@@ -73,14 +74,16 @@ export function OnboardingForm({ name, countries, timeZones, addressSuffix, acco
   // The browser knows the owner's time zone; the server render can't, so fill it in after.
   const detectedZone = useSyncExternalStore(subscribeNever, browserTimeZone, noTimeZone);
   const defaultZone =
-    state.values?.timezone ??
+    state.values?.timezone ||
     (timeZones.some((zone) => zone.value === detectedZone) ? detectedZone : "");
 
   const current = check?.slug === slug ? check : null;
-  const slugErrors =
-    current?.status === "unavailable" && current.reason
+  // The live check is newer than the last submit, so it wins.
+  const slugErrors = current
+    ? current.status === "unavailable" && current.reason
       ? [current.reason]
-      : state.fieldErrors?.slug;
+      : undefined
+    : state.fieldErrors?.slug;
   const kindErrors = state.fieldErrors?.kind;
 
   return (

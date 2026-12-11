@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { getCurrentUser } from "@lc/core/lib/auth/session";
 import { isWebAppUrl, urlConfig } from "@lc/core/lib/urls";
 import { createAdminClient } from "@/lib/admin";
+import { here } from "@/lib/here";
 
 const STATE_PATTERN = /^[A-Za-z0-9_-]{32,128}$/;
 const noStore = { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" };
@@ -24,12 +25,12 @@ export async function GET(request: NextRequest) {
   const returnTo = request.nextUrl.searchParams.get("return_to") ?? "";
   const state = request.nextUrl.searchParams.get("state") ?? "";
   if (!STATE_PATTERN.test(state) || !isWebAppUrl(urlConfig(), returnTo)) {
-    return NextResponse.redirect(new URL("/", request.url), { headers: noStore });
+    return NextResponse.redirect(here("/"), { headers: noStore });
   }
 
   const user = await getCurrentUser();
   if (!user) {
-    const signIn = new URL("/sign-in", request.url);
+    const signIn = here("/sign-in");
     signIn.searchParams.set("next", `${request.nextUrl.pathname}${request.nextUrl.search}`);
     return NextResponse.redirect(signIn, { headers: noStore });
   }

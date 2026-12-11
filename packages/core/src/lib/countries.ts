@@ -269,10 +269,16 @@ export function countryOptions(locale: string) {
 
 /** IANA time zones this runtime knows, e.g. "Asia/Karachi". */
 export function timeZoneOptions(): string[] {
-  return Intl.supportedValuesOf("timeZone");
+  const zones = Intl.supportedValuesOf("timeZone");
+  // Some runtimes leave UTC itself out of the list.
+  return zones.includes("UTC") ? zones : ["UTC", ...zones];
+}
+
+/** The zone a browser reports, in the form the list uses ("Etc/UTC" -> "UTC"). */
+export function normalizeTimeZone(zone: string): string {
+  return /^(Etc\/)?(UTC|GMT|UCT|Zulu|Universal)$/.test(zone) ? "UTC" : zone;
 }
 
 export function isTimeZone(value: string): boolean {
-  if (value === "UTC") return true;
   return timeZoneOptions().includes(value);
 }

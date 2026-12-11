@@ -36,7 +36,8 @@ export async function signIn(_prev: FormState, formData: FormData): Promise<Form
   }
 
   // /continue picks the destination: a pending invitation, the last active school or onboarding.
-  redirect(safeNextPath(next, "/continue"));
+  // `next` is often a route handler that leads to another app (a handoff), so open it as a page.
+  return { status: "success", redirectTo: safeNextPath(next, "/continue") };
 }
 
 export async function signUp(_prev: FormState, formData: FormData): Promise<FormState> {

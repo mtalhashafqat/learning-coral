@@ -26,20 +26,15 @@ export async function proxy(request: NextRequest) {
 
   let tenant: string | null = null;
   let onboarding = false;
+  let pickedTenant: string | null = null;
 
   if (config.tenantMode === "query") {
+    // ?tenant=slug picks a school on preview addresses; a cookie remembers it for later pages.
+    // No redirect to strip it: a redirect here would break client-side navigations.
     const picked = request.nextUrl.searchParams.get(TENANT_QUERY_PARAM);
-    if (picked !== null) {
-      const clean = request.nextUrl.clone();
-      clean.searchParams.delete(TENANT_QUERY_PARAM);
-      const response = NextResponse.redirect(clean);
-      if (isValidSlug(picked)) {
-        response.cookies.set(TENANT_COOKIE, picked, { httpOnly: true, sameSite: "lax", path: "/" });
-      }
-      return response;
-    }
+    pickedTenant = picked !== null && isValidSlug(picked) ? picked : null;
     const remembered = request.cookies.get(TENANT_COOKIE)?.value ?? "";
-    tenant = isValidSlug(remembered) ? remembered : null;
+    tenant = pickedTenant ?? (isValidSlug(remembered) ? remembered : null);
     onboarding = pathname === "/onboarding" || pathname.startsWith("/onboarding/");
   } else {
     const host = classifyHost(request.headers.get("host"), new URL(config.webUrl).host);
@@ -54,6 +49,13 @@ export async function proxy(request: NextRequest) {
   if (tenant && !onboarding) requestHeaders.set(TENANT_HEADER, tenant);
 
   const { response, signedIn } = await updateSession(request, requestHeaders);
+  if (pickedTenant) {
+    response.cookies.set(TENANT_COOKIE, pickedTenant, {
+      httpOnly: true,
+      sameSite: "lax",
+      path: "/",
+    });
+  }
   const isPublic = PUBLIC_PATHS.some((path) => pathname.startsWith(path));
 
   if (!signedIn && !isPublic) {

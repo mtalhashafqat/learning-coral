@@ -1,6 +1,7 @@
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { type NextRequest, NextResponse } from "next/server";
 import { createClient } from "@lc/core/lib/supabase/server";
+import { here } from "@/lib/here";
 
 const ALLOWED_TYPES: EmailOtpType[] = ["email", "signup", "recovery", "email_change"];
 
@@ -13,7 +14,7 @@ export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
   const tokenHash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
-  const to = (pathname: string) => new URL(pathname, request.nextUrl.origin);
+  const to = (pathname: string) => here(pathname);
 
   if (tokenHash && type && ALLOWED_TYPES.includes(type)) {
     const supabase = await createClient();

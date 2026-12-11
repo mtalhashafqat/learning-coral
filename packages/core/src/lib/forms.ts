@@ -13,6 +13,12 @@ export type FormState<Field extends string = string> = {
   fieldErrors?: Partial<Record<Field, ValidationKey[]>>;
   /** What the user typed (never passwords), so the form keeps it after an error. */
   values?: Partial<Record<Field, string>>;
+  /**
+   * Where to go next with a full page load (see useFullPageRedirect). For destinations that are
+   * route handlers or other apps, which a Server Action's redirect() would fetch in the
+   * background instead of opening.
+   */
+  redirectTo?: string;
 };
 
 export const initialFormState: FormState = { status: "idle" };

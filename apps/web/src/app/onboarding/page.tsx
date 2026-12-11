@@ -21,8 +21,9 @@ export default function OnboardingPage() {
 }
 
 async function Onboarding() {
+  // Reading the session first makes this request-time, before any environment is read.
+  const user = await requireUser(() => redirect(idUrl(urlConfig(), "/continue")));
   const config = urlConfig();
-  const user = await requireUser(() => redirect(idUrl(config, "/continue")));
   const locale = await getLocale();
   const host = new URL(config.webUrl).host;
 
