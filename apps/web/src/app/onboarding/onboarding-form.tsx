@@ -55,7 +55,7 @@ type Props = {
   name: string;
   countries: ComboboxOption[];
   timeZones: ComboboxOption[];
-  /** ".learningcoral.com": schools live at <slug> plus this. */
+  /** ".learningcoral.com": institutions live at <slug> plus this. */
   addressSuffix: string;
   accountUrl: string;
 };

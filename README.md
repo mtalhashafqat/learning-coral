@@ -6,7 +6,7 @@ One platform for schools, colleges and universities: admins, teachers, students 
 
 | Path              | What it is                                        | Runs on         |
 | ----------------- | ------------------------------------------------- | --------------- |
-| `apps/web`        | The school app and owner onboarding (Next.js)     | Vercel          |
+| `apps/web`        | The web app and owner onboarding (Next.js)        | Vercel          |
 | `apps/id`         | Sign-in, sign-up and account pages (Next.js)      | Vercel          |
 | `apps/site`       | The public website about Learning Coral (Next.js) | Vercel          |
 | `apps/mobile`     | The mobile app for iOS and Android (Expo)         | App Store, Play |

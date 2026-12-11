@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title") };
 }
 
-/** Someone's account: who they are, their schools, password and signing out everywhere. */
+/** Someone's account: who they are, their institutions, password and signing out everywhere. */
 export default async function AccountPage() {
   const user = await requireUser(() => redirect("/sign-in"));
   const institutions = await getMyInstitutions(user.id);

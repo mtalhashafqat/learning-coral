@@ -30,7 +30,7 @@ export async function signIn(_prev: FormState, formData: FormData): Promise<Form
   if (error) return { status: "error", message: authFormMessage(error), values: { email } };
 
   await clearPendingEmail();
-  // /continue picks the destination: a pending invitation, the last active school or onboarding.
+  // /continue picks the destination: a pending invitation, the last active institution or onboarding.
   // `next` is often a route handler that leads to another app (a handoff), so open it as a page.
   return { status: "success", redirectTo: safeNextPath(next, "/continue") };
 }

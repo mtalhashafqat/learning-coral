@@ -5,11 +5,11 @@ const publicEnvSchema = z.object({
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().min(1),
   // Where the sign-in app lives, e.g. https://id.learningcoral.com or http://id.localhost:3002.
   NEXT_PUBLIC_ID_URL: z.url(),
-  // Base address of the school app. With subdomains, schools live at <slug>.<host of this URL>
+  // Base address of the web app. With subdomains, institutions live at <slug>.<host of this URL>
   // and onboarding at onboarding.<host>: http://localhost:3000 gives greenfield.localhost:3000.
   NEXT_PUBLIC_WEB_URL: z.url(),
   // "subdomain" in production and locally. "query" for hosts without wildcard subdomains
-  // (Vercel *.vercel.app previews): the school is picked with ?tenant=<slug> instead.
+  // (Vercel *.vercel.app previews): the institution is picked with ?tenant=<slug> instead.
   NEXT_PUBLIC_TENANT_MODE: z.enum(["subdomain", "query"]).default("subdomain"),
 });
 

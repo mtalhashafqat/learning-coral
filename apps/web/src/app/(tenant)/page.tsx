@@ -6,8 +6,8 @@ import { Badge } from "@lc/ui/components/badge";
 import { Button } from "@lc/ui/components/button";
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@lc/ui/components/card";
 import { requireUser } from "@lc/core/lib/auth/session";
-import { getMyInstitutions } from "@lc/core/lib/institutions";
 import { idUrl, urlConfig } from "@lc/core/lib/urls";
+import { getCurrentInstitution } from "@/lib/current-institution";
 import { getTenantSlug } from "@/lib/tenant-context";
 
 export default async function HomePage({ searchParams }: PageProps<"/">) {
@@ -21,8 +21,8 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   const tRoles = await getTranslations("Roles");
   const tKinds = await getTranslations("InstitutionKinds");
   // Row-level security returns only institutions this person belongs to, so "doesn't exist"
-  // and "not yours" look the same: nobody can probe which schools exist.
-  const institution = (await getMyInstitutions(user.id)).find((i) => i.slug === tenant);
+  // and "not yours" look the same: nobody can probe which institutions exist.
+  const institution = await getCurrentInstitution(user);
 
   if (!institution) {
     return (

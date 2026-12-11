@@ -2,7 +2,7 @@ import { Logo } from "@lc/core/components/shell/logo";
 import { SiteFooter } from "@lc/core/components/shell/site-footer";
 import { ThemeToggle } from "@lc/core/components/shell/theme-toggle";
 
-/** First-time setup: a calm page with no school navigation, since there is no school yet. */
+/** First-time setup: a calm page with no institution navigation, since there is no institution yet. */
 export default function OnboardingLayout({ children }: LayoutProps<"/onboarding">) {
   return (
     <div className="flex min-h-full flex-1 flex-col">

@@ -4,7 +4,7 @@ import { classifyHost } from "./tenant";
 describe("classifyHost", () => {
   const web = "learningcoral.com";
 
-  it("reads a school from its subdomain", () => {
+  it("reads an institution from its subdomain", () => {
     expect(classifyHost("greenfield.learningcoral.com", web)).toEqual({
       kind: "tenant",
       slug: "greenfield",

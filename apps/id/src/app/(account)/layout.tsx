@@ -2,7 +2,7 @@ import { Logo } from "@lc/core/components/shell/logo";
 import { SiteFooter } from "@lc/core/components/shell/site-footer";
 import { ThemeToggle } from "@lc/core/components/shell/theme-toggle";
 
-/** The account area: wide content, no school navigation (that lives in the school app). */
+/** The account area: wide content, no institution navigation (that lives in the web app). */
 export default function AccountLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="flex min-h-full flex-1 flex-col">

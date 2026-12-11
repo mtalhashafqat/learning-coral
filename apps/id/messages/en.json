@@ -15,7 +15,7 @@
     },
     "signUp": {
       "title": "Create your account",
-      "description": "One account works for every school you belong to.",
+      "description": "One account works for every institution you belong to.",
       "submit": "Create account",
       "haveAccount": "Already have an account? Sign in",
       "privacy": "We store only what we need to run your account. See <link>how we use cookies</link>."
@@ -73,11 +73,11 @@
     "home": {
       "title": "Your account",
       "institutions": "Your institutions",
-      "institutionsHint": "Open a school, college or university you belong to.",
+      "institutionsHint": "Open an institution you belong to.",
       "noInstitutions": "You don't belong to an institution yet. Accept an invitation, or create your own.",
       "createInstitution": "Create an institution",
       "security": "Sign-in and security",
-      "securityHint": "Change your password, or sign out on every device and in every school.",
+      "securityHint": "Change your password, or sign out on every device and in every institution.",
       "changePassword": "Change password",
       "signOutEverywhere": "Sign out everywhere"
     }

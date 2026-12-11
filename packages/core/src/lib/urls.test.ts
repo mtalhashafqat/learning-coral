@@ -25,7 +25,7 @@ const preview: UrlConfig = {
 };
 
 describe("app addresses", () => {
-  it("builds school, onboarding and id addresses", () => {
+  it("builds institution, onboarding and id addresses", () => {
     expect(tenantUrl(prod, "greenfield")).toBe("https://greenfield.learningcoral.com/");
     expect(tenantUrl(local, "greenfield", "/x?y=1")).toBe("http://greenfield.localhost:3000/x?y=1");
     expect(tenantUrl(preview, "greenfield")).toBe("https://lc-web.vercel.app/?tenant=greenfield");
@@ -34,7 +34,7 @@ describe("app addresses", () => {
     expect(idUrl(local, "/sign-in")).toBe("http://id.localhost:3002/sign-in");
   });
 
-  it("only treats the school app's own addresses as safe destinations", () => {
+  it("only treats the web app's own addresses as safe destinations", () => {
     expect(isWebAppUrl(prod, "https://greenfield.learningcoral.com/home")).toBe(true);
     expect(isWebAppUrl(prod, "https://onboarding.learningcoral.com/")).toBe(true);
     expect(isWebAppUrl(local, "http://greenfield.localhost:3000/")).toBe(true);
@@ -58,7 +58,7 @@ describe("app addresses", () => {
 });
 
 describe("withSignInSync", () => {
-  it("marks a school app address to take over the id app's account", () => {
+  it("marks a web app address to take over the id app's account", () => {
     expect(withSignInSync("https://greenfield.learningcoral.com/")).toBe(
       "https://greenfield.learningcoral.com/?lc_sync=1",
     );

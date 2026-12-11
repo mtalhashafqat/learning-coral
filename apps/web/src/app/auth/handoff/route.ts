@@ -3,7 +3,6 @@ import { type NextRequest, NextResponse } from "next/server";
 import { safeNextPath } from "@lc/core/lib/safe-redirect";
 import { createClient } from "@lc/core/lib/supabase/server";
 import { HANDOFF_STATE_PATTERN, handoffCookieName } from "@/lib/handoff";
-import { getTenantSlug } from "@/lib/tenant-context";
 
 const CODE_PATTERN = /^[A-Za-z0-9_-]{16,256}$/;
 const noStore = { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" };
@@ -35,17 +34,6 @@ export async function GET(request: NextRequest) {
   await supabase.auth.signOut({ scope: "local" });
   const { error } = await supabase.auth.verifyOtp({ type: "magiclink", token_hash: code });
   if (error) return failed();
-
-  // Opening a school makes it the one to come back to next time.
-  const tenant = await getTenantSlug();
-  if (tenant) {
-    const { data } = await supabase
-      .from("institutions")
-      .select("id")
-      .eq("slug", tenant)
-      .maybeSingle();
-    if (data) await supabase.rpc("set_last_institution", { p_institution_id: data.id });
-  }
 
   return NextResponse.redirect(new URL(safeNextPath(params.get("next")), request.url), {
     headers: noStore,
