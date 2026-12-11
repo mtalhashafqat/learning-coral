@@ -11,6 +11,13 @@ export type UrlConfig = {
 export const ONBOARDING_HOST_LABEL = "onboarding";
 /** Query parameter that picks the school when subdomains aren't available. */
 export const TENANT_QUERY_PARAM = "tenant";
+/**
+ * Query parameter on a school app address that makes it sign in again through the id app, even
+ * when it already has a session. The id app adds it to every link into the school app, so the
+ * school app always uses the account that is signed in at the id app (someone may have switched
+ * accounts there since).
+ */
+export const SYNC_SIGN_IN_PARAM = "lc_sync";
 
 export function urlConfig(): UrlConfig {
   const env = publicEnv();
@@ -49,6 +56,13 @@ export function onboardingUrl(config: UrlConfig, path = "/"): string {
     return withPath(new URL(config.webUrl), `/onboarding${suffix}`).toString();
   }
   return withPath(onSubdomain(config.webUrl, ONBOARDING_HOST_LABEL), path).toString();
+}
+
+/** The same school app address, set to take over the id app's current account on arrival. */
+export function withSignInSync(raw: string): string {
+  const url = new URL(raw);
+  url.searchParams.set(SYNC_SIGN_IN_PARAM, "1");
+  return url.toString();
 }
 
 /** Address of a page in the sign-in app. */

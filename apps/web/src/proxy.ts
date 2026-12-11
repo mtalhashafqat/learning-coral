@@ -2,7 +2,13 @@ import { NextResponse, type NextRequest } from "next/server";
 import { isValidSlug } from "@lc/core/lib/slug";
 import { updateSession } from "@lc/core/lib/supabase/proxy";
 import { TENANT_HEADER, classifyHost } from "@lc/core/lib/tenant";
-import { TENANT_QUERY_PARAM, idUrl, onboardingUrl, urlConfig } from "@lc/core/lib/urls";
+import {
+  SYNC_SIGN_IN_PARAM,
+  TENANT_QUERY_PARAM,
+  idUrl,
+  onboardingUrl,
+  urlConfig,
+} from "@lc/core/lib/urls";
 import { handoffCookieName, newHandoffState } from "@/lib/handoff";
 
 /** Pages that work without a session on this address. */
@@ -14,7 +20,8 @@ const TENANT_COOKIE = "lc_tenant";
  * Runs before every page of the school app:
  * 1. Works out which school (subdomain, or ?tenant= on previews) or onboarding this is.
  * 2. Refreshes the Supabase session for this address.
- * 3. No session yet? Starts the sign-in handoff with the id app.
+ * 3. No session yet, or arriving from the id app (?lc_sync=1)? Starts the sign-in handoff with
+ *    the id app, so this address uses the account signed in there.
  * Pages still check membership on the server; this is only the first pass.
  */
 export async function proxy(request: NextRequest) {
@@ -58,11 +65,17 @@ export async function proxy(request: NextRequest) {
   }
   const isPublic = PUBLIC_PATHS.some((path) => pathname.startsWith(path));
 
+  // Coming from the id app: take over its account, which may not be the one signed in here.
+  const isReadOnly = request.method === "GET" || request.method === "HEAD";
+  if (request.nextUrl.searchParams.has(SYNC_SIGN_IN_PARAM) && isReadOnly && !isPublic) {
+    const target = new URL(request.url);
+    target.searchParams.delete(SYNC_SIGN_IN_PARAM);
+    return startHandoff(target.toString(), config.idUrl, response, request);
+  }
+
   if (!signedIn && !isPublic) {
-    if (request.method !== "GET" && request.method !== "HEAD") {
-      return new NextResponse(null, { status: 401 });
-    }
-    return startHandoff(request, config.idUrl, response);
+    if (!isReadOnly) return new NextResponse(null, { status: 401 });
+    return startHandoff(request.url, config.idUrl, response, request);
   }
 
   // The bare address isn't a school: let the id app pick one (or onboarding).
@@ -83,11 +96,16 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-/** Sends a visitor without a session here to the id app, which signs them in and back. */
-function startHandoff(request: NextRequest, idBase: string, session: NextResponse) {
+/** Sends the visitor to the id app, which signs them in (if needed) and back to `returnTo`. */
+function startHandoff(
+  returnTo: string,
+  idBase: string,
+  session: NextResponse,
+  request: NextRequest,
+) {
   const state = newHandoffState();
   const url = new URL("/handoff", idBase);
-  url.searchParams.set("return_to", request.url);
+  url.searchParams.set("return_to", returnTo);
   url.searchParams.set("state", state);
   const redirect = withSessionCookies(NextResponse.redirect(url), session);
   redirect.cookies.set(handoffCookieName(state), state, {

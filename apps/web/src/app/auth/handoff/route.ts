@@ -30,6 +30,9 @@ export async function GET(request: NextRequest) {
   if (expected !== state) return failed();
 
   const supabase = await createClient();
+  // The id app may have switched accounts: end whatever session this address had (if any) so
+  // it can't be refreshed later, then take the id app's account.
+  await supabase.auth.signOut({ scope: "local" });
   const { error } = await supabase.auth.verifyOtp({ type: "magiclink", token_hash: code });
   if (error) return failed();
 
