@@ -28,7 +28,36 @@
     },
     "checkEmail": {
       "title": "Check your email",
-      "description": "We've sent you a link. Open it on this device to continue. It can take a minute to arrive, so check your spam folder too.",
+      "description": "We've sent you a link to confirm your email address. It can take a minute to arrive, so check your spam folder too.",
+      "notArrived": "Didn't get it?",
+      "back": "Back to sign in"
+    },
+    "resend": {
+      "submit": "Resend email",
+      "wait": "You can ask again in {seconds}s"
+    },
+    "link": {
+      "metaTitle": "This link didn't work",
+      "reasons": {
+        "expired": {
+          "title": "This link has expired",
+          "body": "Email links work once and only for a limited time. This one has expired or was already used."
+        },
+        "otherBrowser": {
+          "title": "Open the link in the same browser",
+          "body": "For your security, this link only works in the browser where you asked for it. Ask for a new link here and open it on this device."
+        },
+        "accountUnavailable": {
+          "title": "This account isn't available",
+          "body": "This account has been suspended. If you think this is a mistake, contact support."
+        },
+        "invalid": {
+          "title": "This link didn't work",
+          "body": "The link is incomplete or invalid. Copy the whole link from the email, or ask for a new one."
+        }
+      },
+      "newSignupLink": "Enter your email and we'll send a new confirmation link.",
+      "newResetLink": "Request a new reset link",
       "back": "Back to sign in"
     }
   },
@@ -68,13 +97,18 @@
     "resetLinkSent": "If an account uses that email, a reset link is on its way.",
     "passwordUpdated": "Your password has been changed.",
     "reauthenticate": "For your security, please sign in again before changing your password.",
-    "linkInvalid": "That link is invalid or has expired. Please request a new one.",
     "signInFirst": "Please sign in first.",
     "inviteNotFound": "We couldn't find this invitation. Ask for a new link.",
     "inviteUsed": "This invitation has already been used.",
     "inviteRevoked": "This invitation was withdrawn. Ask for a new link.",
     "inviteExpired": "This invitation has expired. Ask for a new link.",
     "inviteWrongEmail": "This invitation was sent to a different email address. Sign in with that email to accept it.",
-    "inviteInstitutionInactive": "This institution isn't active at the moment."
+    "inviteInstitutionInactive": "This institution isn't active at the moment.",
+    "emailConfirmed": "Your email is confirmed. Sign in to continue.",
+    "confirmationResent": "If this email needs confirming, a new link is on its way.",
+    "emailRateLimited": "We've just sent you an email. Please wait a minute before asking for another.",
+    "accountUnavailable": "This account isn't available. If you think this is a mistake, contact support.",
+    "signupDisabled": "Creating new accounts is paused at the moment. Please try again later.",
+    "networkError": "We couldn't reach the server. Check your connection and try again."
   }
 }

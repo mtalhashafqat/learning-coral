@@ -10,9 +10,15 @@ import {
   signUpSchema,
   updatePasswordSchema,
 } from "@lc/core/lib/validation/auth";
+import { authFormMessage } from "@/lib/auth-errors";
+import { here } from "@/lib/here";
+import { clearPendingEmail, storePendingEmail } from "@/lib/pending-email";
 
 // Every action validates its input on the server, whatever the browser checked, and answers
-// with translation keys only. Supabase error text is never passed to the page.
+// with translation keys only (see lib/auth-errors.ts). Supabase's own text never reaches the page.
+
+/** Where Supabase's email links send the browser after checking them. */
+const callbackUrl = (flow: "signup" | "recovery") => here(`/auth/callback?flow=${flow}`).toString();
 
 export async function signIn(_prev: FormState, formData: FormData): Promise<FormState> {
   const parsed = parseForm(signInSchema, formData, { keepValues: ["email"] });
@@ -21,20 +27,9 @@ export async function signIn(_prev: FormState, formData: FormData): Promise<Form
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) {
-    return {
-      status: "error",
-      // One message for a wrong email or password, so the form can't be used to find accounts.
-      message:
-        error.code === "email_not_confirmed"
-          ? "emailNotConfirmed"
-          : error.status === 429
-            ? "rateLimited"
-            : "invalidCredentials",
-      values: { email },
-    };
-  }
+  if (error) return { status: "error", message: authFormMessage(error), values: { email } };
 
+  await clearPendingEmail();
   // /continue picks the destination: a pending invitation, the last active school or onboarding.
   // `next` is often a route handler that leads to another app (a handoff), so open it as a page.
   return { status: "success", redirectTo: safeNextPath(next, "/continue") };
@@ -46,26 +41,57 @@ export async function signUp(_prev: FormState, formData: FormData): Promise<Form
   const { displayName, email, password } = parsed.data;
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.signUp({
+  const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { data: { display_name: displayName } },
+    options: { data: { display_name: displayName }, emailRedirectTo: callbackUrl("signup") },
   });
   if (error) {
     const values = { displayName, email };
     if (error.code === "weak_password") {
       return { status: "error", fieldErrors: { password: ["passwordTooShort"] }, values };
     }
-    return {
-      status: "error",
-      message: error.status === 429 ? "rateLimited" : "somethingWentWrong",
-      values,
-    };
+    if (error.code === "email_address_invalid") {
+      return { status: "error", fieldErrors: { email: ["emailInvalid"] }, values };
+    }
+    return { status: "error", message: authFormMessage(error), values };
   }
 
-  // Supabase answers the same way when the email already has an account, so nobody can probe
-  // which emails are registered. Either way, the next step is in the inbox.
+  // Signing up again with an email that was never confirmed: Supabase doesn't reliably send a
+  // new link, so ask for one. (An already confirmed account gets nothing, and the page looks the
+  // same either way, so nobody can tell which emails have accounts.)
+  const user = data.user;
+  const isNew = user && Date.now() - Date.parse(user.created_at) < 30_000;
+  if (user && !isNew && !user.email_confirmed_at && (user.identities?.length ?? 0) > 0) {
+    await supabase.auth.resend({
+      type: "signup",
+      email,
+      options: { emailRedirectTo: callbackUrl("signup") },
+    });
+  }
+
+  await storePendingEmail(email);
   redirect("/check-email");
+}
+
+export async function resendConfirmation(_prev: FormState, formData: FormData): Promise<FormState> {
+  const parsed = parseForm(forgotPasswordSchema, formData, { keepValues: ["email"] });
+  if (!parsed.ok) return parsed.state;
+  const { email } = parsed.data;
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resend({
+    type: "signup",
+    email,
+    options: { emailRedirectTo: callbackUrl("signup") },
+  });
+  // Only "slow down" is worth telling; anything else gets the same answer as success, so the
+  // button can't be used to find out which emails have accounts.
+  if (error && (error.status === 429 || error.code?.startsWith("over_"))) {
+    return { status: "error", message: authFormMessage(error), values: { email } };
+  }
+  await storePendingEmail(email);
+  return { status: "success", message: "confirmationResent", values: { email } };
 }
 
 export async function requestPasswordReset(
@@ -74,14 +100,17 @@ export async function requestPasswordReset(
 ): Promise<FormState> {
   const parsed = parseForm(forgotPasswordSchema, formData, { keepValues: ["email"] });
   if (!parsed.ok) return parsed.state;
+  const { email } = parsed.data;
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.resetPasswordForEmail(parsed.data.email);
-  if (error?.status === 429) {
-    return { status: "error", message: "rateLimited", values: { email: parsed.data.email } };
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: callbackUrl("recovery"),
+  });
+  if (error && (error.status === 429 || error.code?.startsWith("over_"))) {
+    return { status: "error", message: authFormMessage(error), values: { email } };
   }
   // Same answer whether or not the account exists.
-  return { status: "success", message: "resetLinkSent" };
+  return { status: "success", message: "resetLinkSent", values: { email } };
 }
 
 export async function updatePassword(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -97,10 +126,7 @@ export async function updatePassword(_prev: FormState, formData: FormData): Prom
     if (error.code === "weak_password") {
       return { status: "error", fieldErrors: { password: ["passwordTooShort"] } };
     }
-    return {
-      status: "error",
-      message: error.code === "reauthentication_needed" ? "reauthenticate" : "somethingWentWrong",
-    };
+    return { status: "error", message: authFormMessage(error) };
   }
   return { status: "success", message: "passwordUpdated" };
 }

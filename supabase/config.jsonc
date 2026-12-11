@@ -289,23 +289,24 @@
       //   "sender_name": "Admin"
       // },
 
-      // Email links point at the web app's /auth/confirm with a token hash, so the server
-      // verifies them (works across devices, unlike the PKCE code flow). The hosted project
-      // needs the same templates: see docs/auth.md.
-      "template": {
-        "confirmation": {
-          "subject": "Confirm your Learning Coral account",
-          "content_path": "./supabase/templates/confirmation.html"
-        },
-        "recovery": {
-          "subject": "Reset your Learning Coral password",
-          "content_path": "./supabase/templates/recovery.html"
-        },
-        "email_change": {
-          "subject": "Confirm your new email address",
-          "content_path": "./supabase/templates/email_change.html"
-        }
-      },
+      // The hosted project sends Supabase's default emails (custom templates need custom SMTP),
+      // so local does the same: links go through Supabase and land on the id app's
+      // /auth/callback. Once we have our own SMTP, turn these templates on here and in the
+      // dashboard; their links land on /auth/confirm, which is ready for them.
+      // "template": {
+      //   "confirmation": {
+      //     "subject": "Confirm your Learning Coral account",
+      //     "content_path": "./supabase/templates/confirmation.html"
+      //   },
+      //   "recovery": {
+      //     "subject": "Reset your Learning Coral password",
+      //     "content_path": "./supabase/templates/recovery.html"
+      //   },
+      //   "email_change": {
+      //     "subject": "Confirm your new email address",
+      //     "content_path": "./supabase/templates/email_change.html"
+      //   }
+      // },
 
       // Uncomment to customize notification email template
       // "notification": {

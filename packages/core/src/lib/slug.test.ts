@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isValidSlug, slugify } from "./slug";
+import { isValidSlug, normalizeSlugInput, slugify } from "./slug";
 
 describe("slugs", () => {
   it("accepts lowercase letters, digits and single inner hyphens", () => {
@@ -30,4 +30,20 @@ it("reserves the same names as the database", async () => {
   const inDatabase = new Set([...list.matchAll(/'([a-z0-9-]+)'/g)].map((match) => match[1]));
   const { RESERVED_SLUGS } = await import("./slug");
   expect(inDatabase).toEqual(new Set(RESERVED_SLUGS));
+});
+
+describe("cleaning the web address field", () => {
+  it.each([
+    ["greenfield", "greenfield", false],
+    ["Green Field", "green-field", false],
+    ["green_field", "green-field", false],
+    ["green-", "green-", false],
+    ["greenfield.learningcoral.com", "greenfield", true],
+    ["https://www.greenfield.edu.pk/home", "greenfield", true],
+    ["http://greenfield", "greenfield", true],
+    ["greenfield/about", "greenfield", true],
+    ["École!", "ecole", false],
+  ])("%s -> %s", (raw, slug, trimmed) => {
+    expect(normalizeSlugInput(raw)).toEqual({ slug, trimmed });
+  });
 });

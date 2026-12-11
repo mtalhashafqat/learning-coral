@@ -19,7 +19,19 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@lc/ui/components/select";
-import { Field, FieldError, FieldGroup, FieldLabel } from "@lc/ui/components/field";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@lc/ui/components/field";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+} from "@lc/ui/components/input-group";
 import { Spinner } from "@lc/ui/components/spinner";
 import { ComboboxField, type ComboboxOption } from "@lc/core/components/forms/combobox-field";
 import { FormMessage } from "@lc/core/components/forms/form-message";
@@ -27,7 +39,7 @@ import { SubmitButton } from "@lc/core/components/forms/submit-button";
 import { TextField } from "@lc/core/components/forms/text-field";
 import { normalizeTimeZone } from "@lc/core/lib/countries";
 import { initialFormState } from "@lc/core/lib/forms";
-import { SLUG_MAX_LENGTH, slugify } from "@lc/core/lib/slug";
+import { normalizeSlugInput, slugify } from "@lc/core/lib/slug";
 import { Constants } from "@lc/core/lib/supabase/database.types";
 import { checkSlug, createInstitution, type SlugCheck } from "./actions";
 
@@ -42,8 +54,8 @@ type Props = {
   name: string;
   countries: ComboboxOption[];
   timeZones: ComboboxOption[];
-  /** ".example.com" when schools get their own subdomain; null on previews. */
-  addressSuffix: string | null;
+  /** ".learningcoral.com": schools live at <slug> plus this. */
+  addressSuffix: string;
   accountUrl: string;
 };
 
@@ -56,6 +68,7 @@ export function OnboardingForm({ name, countries, timeZones, addressSuffix, acco
   // The address follows the name until the owner edits it themselves.
   const [slug, setSlug] = useState(state.values?.slug ?? "");
   const [slugEdited, setSlugEdited] = useState(Boolean(state.values?.slug));
+  const [trimmed, setTrimmed] = useState(false);
   const [check, setCheck] = useState<SlugCheck | null>(null);
   const [checking, startCheck] = useTransition();
 
@@ -160,39 +173,59 @@ export function OnboardingForm({ name, countries, timeZones, addressSuffix, acco
               errors={state.fieldErrors?.timezone}
               required
             />
-            <TextField
-              name="slug"
-              label={t("fields.slug")}
-              description={
-                addressSuffix
-                  ? t("fields.slugHint", { address: `${slug || "your-school"}${addressSuffix}` })
-                  : t("fields.slugHintPreview")
-              }
-              autoCapitalize="none"
-              autoCorrect="off"
-              spellCheck={false}
-              required
-              maxLength={SLUG_MAX_LENGTH}
-              value={slug}
-              errors={slugErrors}
-              onChange={(event) => {
-                setSlugEdited(true);
-                setSlug(event.target.value.toLowerCase());
-              }}
-            />
-            <p className="-mt-4 flex items-center gap-2 text-sm" role="status" aria-live="polite">
-              {checking ? (
-                <>
-                  <Spinner aria-hidden="true" />
-                  {t("slugStatus.checking")}
-                </>
-              ) : current?.status === "available" ? (
-                <>
-                  <CircleCheckIcon className="size-4 text-emerald-600" aria-hidden="true" />
-                  {t("slugStatus.available")}
-                </>
-              ) : null}
-            </p>
+            <Field data-invalid={slugErrors?.length ? true : undefined}>
+              <FieldLabel htmlFor="slug">{t("fields.slug")}</FieldLabel>
+              <InputGroup>
+                <InputGroupInput
+                  id="slug"
+                  name="slug"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  required
+                  maxLength={255}
+                  placeholder={t("fields.slugPlaceholder")}
+                  value={slug}
+                  aria-invalid={slugErrors?.length ? true : undefined}
+                  aria-describedby={`slug-hint slug-status${slugErrors?.length ? " slug-error" : ""}`}
+                  onChange={(event) => {
+                    const cleaned = normalizeSlugInput(event.target.value);
+                    setSlugEdited(true);
+                    setTrimmed(cleaned.trimmed);
+                    setSlug(cleaned.slug);
+                  }}
+                />
+                <InputGroupAddon align="inline-end">
+                  <InputGroupText dir="ltr">{addressSuffix}</InputGroupText>
+                </InputGroupAddon>
+              </InputGroup>
+              <FieldDescription id="slug-hint">{t("fields.slugHint")}</FieldDescription>
+              <FieldError
+                id="slug-error"
+                errors={slugErrors?.map((key) => ({ message: tValidation(key) }))}
+              />
+              <p
+                id="slug-status"
+                className="flex flex-col gap-1 text-sm"
+                role="status"
+                aria-live="polite"
+              >
+                {trimmed && slug ? (
+                  <span className="text-muted-foreground">{t("slugStatus.trimmed", { slug })}</span>
+                ) : null}
+                {checking ? (
+                  <span className="flex items-center gap-2">
+                    <Spinner aria-hidden="true" />
+                    {t("slugStatus.checking")}
+                  </span>
+                ) : current?.status === "available" ? (
+                  <span className="flex items-center gap-2">
+                    <CircleCheckIcon className="size-4 text-emerald-600" aria-hidden="true" />
+                    {t("slugStatus.available", { address: `${slug}${addressSuffix}` })}
+                  </span>
+                ) : null}
+              </p>
+            </Field>
             <p className="text-sm text-muted-foreground">{t("permanent")}</p>
           </FieldGroup>
         </CardContent>

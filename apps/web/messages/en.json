@@ -50,12 +50,13 @@
       "search": "Search…",
       "noMatch": "Nothing matches.",
       "slug": "Web address",
-      "slugHint": "Your institution will be at {address}",
-      "slugHintPreview": "Your institution's own web address."
+      "slugHint": "Only the first part of your address, without www or .com. Use lower case letters, numbers and hyphens.",
+      "slugPlaceholder": "greenfield"
     },
     "slugStatus": {
       "checking": "Checking…",
-      "available": "This address is available."
+      "available": "{address} is available.",
+      "trimmed": "We kept only “{slug}” from the address you entered."
     },
     "permanent": "The web address can't be changed later, so choose carefully.",
     "submit": "Create institution",
