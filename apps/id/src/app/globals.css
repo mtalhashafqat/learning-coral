@@ -1,0 +1,7 @@
+/* Design tokens (shadcn/ui, zinc, light + dark) live in the shared @lc/ui package. */
+@import "@lc/ui/globals.css";
+
+/* Let Tailwind find the class names used in this app. */
+@source "../";
+/* …and in the shared app code (header, theme switch, form fields, consent banner). */
+@source "../../../../packages/core/src";

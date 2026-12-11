@@ -6,9 +6,12 @@ One platform for schools, colleges and universities: admins, teachers, students 
 
 | Path              | What it is                                        | Runs on         |
 | ----------------- | ------------------------------------------------- | --------------- |
-| `apps/web`        | The Learning Coral web app (Next.js)              | Vercel          |
+| `apps/web`        | The web app and owner onboarding (Next.js)        | Vercel          |
+| `apps/id`         | Sign-in, sign-up and account pages (Next.js)      | Vercel          |
 | `apps/site`       | The public website about Learning Coral (Next.js) | Vercel          |
 | `apps/mobile`     | The mobile app for iOS and Android (Expo)         | App Store, Play |
+| `packages/core`   | Code shared by the Next.js apps (auth, forms)     | –               |
+| `packages/ui`     | The design system (shadcn/ui)                     | –               |
 | `packages/config` | Shared TypeScript settings and security headers   | –               |
 | `supabase`        | Database migrations and local Supabase settings   | Supabase (EU)   |
 
@@ -19,7 +22,9 @@ Requirements: Node 22+, pnpm 12 (`corepack enable`), and Docker for the local da
 ```bash
 pnpm install
 cp apps/web/.env.example apps/web/.env.local
-pnpm dev:web      # http://localhost:3000
+cp apps/id/.env.example apps/id/.env.local
+pnpm dev:id       # http://id.localhost:3002
+pnpm dev:web      # http://onboarding.localhost:3000, http://<slug>.localhost:3000
 pnpm dev:site     # http://localhost:3001
 pnpm dev:mobile   # Expo dev server
 ```

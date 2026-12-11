@@ -1,6 +1,6 @@
 # Learning Coral: notes for coding agents
 
-- Monorepo: pnpm workspaces + Turborepo. Apps in `apps/` (web, site, mobile), shared code in `packages/`.
+- Monorepo: pnpm workspaces + Turborepo. Apps in `apps/` (web, id, site, mobile), shared code in `packages/`.
 - Each app has its own `AGENTS.md` with framework rules (Next.js 16, Expo SDK 58). Read it before
   editing that app; these frameworks changed a lot, so check the bundled docs, not memory.
 - Core pillars for every change: security, scalability, stability, compliance (GDPR). Follow

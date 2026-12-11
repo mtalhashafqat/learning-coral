@@ -17,7 +17,7 @@
     "utils": "@lc/ui/lib/utils",
     "ui": "@lc/ui/components"
   },
-  "rtl": false,
+  "rtl": true,
   "menuColor": "default",
   "menuAccent": "subtle"
 }

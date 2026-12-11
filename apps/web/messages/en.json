@@ -1,0 +1,66 @@
+{
+  "Nav": {
+    "label": "Main",
+    "home": "Home"
+  },
+  "UserMenu": {
+    "open": "Open account menu",
+    "account": "Your account",
+    "signOut": "Sign out"
+  },
+  "Home": {
+    "welcome": "Welcome, {name}.",
+    "yourRoles": "Your roles",
+    "joined": "You've joined {name}.",
+    "created": "{name} is ready. You're its owner.",
+    "gettingStarted": {
+      "title": "Getting started",
+      "body": "Setting up your institution (logo, academic year, classes and inviting staff) arrives here next."
+    },
+    "noAccess": {
+      "title": "You don't have access here",
+      "body": "Your account isn't a member of this institution. If you think it should be, ask them for an invitation.",
+      "signedInAs": "You're signed in as {email}.",
+      "account": "Go to your account"
+    }
+  },
+  "OrgSwitcher": {
+    "open": "Switch institution",
+    "label": "Your institutions",
+    "choose": "Choose an institution",
+    "create": "Create an institution"
+  },
+  "SignInFailed": {
+    "title": "Sign-in couldn't finish",
+    "body": "The sign-in link expired or was already used, or your browser blocked a cookie it needs. Please try again.",
+    "retry": "Try again"
+  },
+  "Onboarding": {
+    "metaTitle": "Create your institution",
+    "title": "Welcome, {name}. Let's set up your institution.",
+    "description": "This takes a minute. You can add your logo, classes and staff afterwards.",
+    "fields": {
+      "name": "Institution name",
+      "nameHint": "As your students and parents know it.",
+      "kind": "Type",
+      "country": "Country",
+      "countryPlaceholder": "Choose a country",
+      "timezone": "Time zone",
+      "timezoneHint": "Used for timetables, attendance and due dates.",
+      "timezonePlaceholder": "Choose a time zone",
+      "search": "Search…",
+      "noMatch": "Nothing matches.",
+      "slug": "Web address",
+      "slugHint": "Only the first part of your address, without www or .com. Use lower case letters, numbers and hyphens.",
+      "slugPlaceholder": "greenfield"
+    },
+    "slugStatus": {
+      "checking": "Checking…",
+      "available": "{address} is available.",
+      "trimmed": "We kept only “{slug}” from the address you entered."
+    },
+    "permanent": "The web address can't be changed later, so choose carefully.",
+    "submit": "Create institution",
+    "cancel": "Back to your account"
+  }
+}

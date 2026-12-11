@@ -9,7 +9,7 @@ const geist = Geist({ variable: "--font-sans", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: { default: "Learning Coral", template: "%s · Learning Coral" },
-  description: "Learning Coral: one place for schools, teachers, students and parents.",
+  description: "Learning Coral: one place for institutions, teachers, students and parents.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

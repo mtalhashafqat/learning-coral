@@ -1,0 +1,132 @@
+{
+  "Auth": {
+    "fields": {
+      "displayName": "Your name",
+      "email": "Email",
+      "password": "Password",
+      "passwordHint": "At least {min} characters, with upper and lower case letters and a number."
+    },
+    "signIn": {
+      "title": "Sign in",
+      "description": "Welcome back. Sign in with your email and password.",
+      "submit": "Sign in",
+      "forgotPassword": "Forgot your password?",
+      "noAccount": "Create an account"
+    },
+    "signUp": {
+      "title": "Create your account",
+      "description": "One account works for every institution you belong to.",
+      "submit": "Create account",
+      "haveAccount": "Already have an account? Sign in",
+      "privacy": "We store only what we need to run your account. See <link>how we use cookies</link>."
+    },
+    "forgotPassword": {
+      "title": "Reset your password",
+      "description": "Enter your email and we'll send you a link to choose a new password.",
+      "submit": "Send reset link",
+      "back": "Back to sign in"
+    },
+    "checkEmail": {
+      "title": "Check your email",
+      "description": "We've sent you a link to confirm your email address. It can take a minute to arrive, so check your spam folder too.",
+      "notArrived": "Didn't get it?",
+      "back": "Back to sign in"
+    },
+    "resend": {
+      "submit": "Resend email",
+      "wait": "You can ask again in {seconds}s"
+    },
+    "link": {
+      "metaTitle": "This link didn't work",
+      "reasons": {
+        "expired": {
+          "title": "This link has expired",
+          "body": "Email links work once and only for a limited time. This one has expired or was already used."
+        },
+        "otherBrowser": {
+          "title": "Open the link in the same browser",
+          "body": "For your security, this link only works in the browser where you asked for it. Ask for a new link here and open it on this device."
+        },
+        "accountUnavailable": {
+          "title": "This account isn't available",
+          "body": "This account has been suspended. If you think this is a mistake, contact support."
+        },
+        "invalid": {
+          "title": "This link didn't work",
+          "body": "The link is incomplete or invalid. Copy the whole link from the email, or ask for a new one."
+        }
+      },
+      "newSignupLink": "Enter your email and we'll send a new confirmation link.",
+      "newResetLink": "Request a new reset link",
+      "back": "Back to sign in"
+    }
+  },
+  "Account": {
+    "password": {
+      "title": "Change your password",
+      "description": "Choose a new password for your account.",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password",
+      "submit": "Save password",
+      "done": "Back to your account"
+    },
+    "home": {
+      "title": "Your account",
+      "institutions": "Your institutions",
+      "institutionsHint": "Open an institution you belong to.",
+      "noInstitutions": "You don't belong to an institution yet. Accept an invitation, or create your own.",
+      "createInstitution": "Create an institution",
+      "security": "Sign-in and security",
+      "securityHint": "Change your password, or sign out on every device and in every institution.",
+      "changePassword": "Change password",
+      "signOutEverywhere": "Sign out everywhere"
+    },
+    "getStarted": {
+      "title": "Get started",
+      "heading": "Welcome, {name}",
+      "description": "Your account is ready. How will you use Learning Coral?",
+      "join": {
+        "title": "I'm joining an institution",
+        "description": "For students, parents, teachers and staff.",
+        "steps": "Your institution invites you by email. Open the invitation and follow its link to join, with this account.",
+        "noInvitation": "No invitation yet? Check your spam folder, or ask your institution's administrator to invite {email}."
+      },
+      "create": {
+        "title": "I'm setting up a new institution",
+        "description": "For owners and administrators. Create your institution and choose its web address, then invite everyone else.",
+        "action": "Create an institution"
+      },
+      "signedInAs": "Signed in as {email}.",
+      "account": "Go to your account"
+    }
+  },
+  "Invite": {
+    "title": "Your invitation",
+    "missing": "Open the invitation link from your email to continue. Links work for a limited time.",
+    "needsAccount": "Sign in or create an account with the email address the invitation was sent to.",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "signedInAs": "You're signed in as {email}. Accept to join the institution that invited you.",
+    "accept": "Accept invitation"
+  },
+  "Forms": {
+    "invalidCredentials": "That email and password don't match an account.",
+    "emailNotConfirmed": "Please confirm your email first. Check your inbox for the link.",
+    "resetLinkSent": "If an account uses that email, a reset link is on its way.",
+    "passwordUpdated": "Your password has been changed.",
+    "reauthenticate": "For your security, please sign in again before changing your password.",
+    "signInFirst": "Please sign in first.",
+    "inviteNotFound": "We couldn't find this invitation. Ask for a new link.",
+    "inviteUsed": "This invitation has already been used.",
+    "inviteRevoked": "This invitation was withdrawn. Ask for a new link.",
+    "inviteExpired": "This invitation has expired. Ask for a new link.",
+    "inviteWrongEmail": "This invitation was sent to a different email address. Sign in with that email to accept it.",
+    "inviteInstitutionInactive": "This institution isn't active at the moment.",
+    "emailConfirmed": "Your email is confirmed. Sign in to continue.",
+    "confirmationResent": "If this email needs confirming, a new link is on its way.",
+    "emailRateLimited": "We've just sent you an email. Please wait a minute before asking for another.",
+    "accountUnavailable": "This account isn't available. If you think this is a mistake, contact support.",
+    "signupDisabled": "Creating new accounts is paused at the moment. Please try again later.",
+    "networkError": "We couldn't reach the server. Check your connection and try again."
+  }
+}
