@@ -80,6 +80,24 @@
       "securityHint": "Change your password, or sign out on every device and in every institution.",
       "changePassword": "Change password",
       "signOutEverywhere": "Sign out everywhere"
+    },
+    "getStarted": {
+      "title": "Get started",
+      "heading": "Welcome, {name}",
+      "description": "Your account is ready. How will you use Learning Coral?",
+      "join": {
+        "title": "I'm joining an institution",
+        "description": "For students, parents, teachers and staff.",
+        "steps": "Your institution invites you by email. Open the invitation and follow its link to join, with this account.",
+        "noInvitation": "No invitation yet? Check your spam folder, or ask your institution's administrator to invite {email}."
+      },
+      "create": {
+        "title": "I'm setting up a new institution",
+        "description": "For owners and administrators. Create your institution and choose its web address, then invite everyone else.",
+        "action": "Create an institution"
+      },
+      "signedInAs": "Signed in as {email}.",
+      "account": "Go to your account"
     }
   },
   "Invite": {
