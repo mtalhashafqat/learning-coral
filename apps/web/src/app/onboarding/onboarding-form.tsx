@@ -35,6 +35,7 @@ import {
 import { Spinner } from "@lc/ui/components/spinner";
 import { ComboboxField, type ComboboxOption } from "@lc/core/components/forms/combobox-field";
 import { FormMessage } from "@lc/core/components/forms/form-message";
+import { useFieldErrors } from "@lc/core/components/forms/use-field-errors";
 import { SubmitButton } from "@lc/core/components/forms/submit-button";
 import { TextField } from "@lc/core/components/forms/text-field";
 import { normalizeTimeZone } from "@lc/core/lib/countries";
@@ -64,6 +65,7 @@ export function OnboardingForm({ name, countries, timeZones, addressSuffix, acco
   const tKinds = useTranslations("InstitutionKinds");
   const tValidation = useTranslations("Validation");
   const [state, action] = useActionState(createInstitution, initialFormState);
+  const { errorsFor, markEdited } = useFieldErrors(state);
 
   // The address follows the name until the owner edits it themselves.
   const [slug, setSlug] = useState(state.values?.slug ?? "");
@@ -96,8 +98,8 @@ export function OnboardingForm({ name, countries, timeZones, addressSuffix, acco
     ? current.status === "unavailable" && current.reason
       ? [current.reason]
       : undefined
-    : state.fieldErrors?.slug;
-  const kindErrors = state.fieldErrors?.kind;
+    : errorsFor("slug");
+  const kindErrors = errorsFor("kind");
 
   return (
     <Card>
@@ -119,14 +121,23 @@ export function OnboardingForm({ name, countries, timeZones, addressSuffix, acco
               required
               maxLength={200}
               defaultValue={state.values?.name}
-              errors={state.fieldErrors?.name}
+              errors={errorsFor("name")}
               onChange={(event) => {
-                if (!slugEdited) setSlug(slugify(event.target.value));
+                markEdited("name");
+                if (!slugEdited) {
+                  setSlug(slugify(event.target.value));
+                  markEdited("slug");
+                }
               }}
             />
             <Field data-invalid={kindErrors?.length ? true : undefined}>
               <FieldLabel htmlFor="kind">{t("fields.kind")}</FieldLabel>
-              <Select name="kind" defaultValue={state.values?.kind ?? "school"} required>
+              <Select
+                name="kind"
+                defaultValue={state.values?.kind ?? "school"}
+                required
+                onValueChange={() => markEdited("kind")}
+              >
                 <SelectTrigger
                   id="kind"
                   className="w-full"
@@ -156,7 +167,8 @@ export function OnboardingForm({ name, countries, timeZones, addressSuffix, acco
               placeholder={t("fields.countryPlaceholder")}
               searchPlaceholder={t("fields.search")}
               emptyText={t("fields.noMatch")}
-              errors={state.fieldErrors?.countryCode}
+              errors={errorsFor("countryCode")}
+              onValueChange={() => markEdited("countryCode")}
               required
             />
             <ComboboxField
@@ -170,7 +182,8 @@ export function OnboardingForm({ name, countries, timeZones, addressSuffix, acco
               placeholder={t("fields.timezonePlaceholder")}
               searchPlaceholder={t("fields.search")}
               emptyText={t("fields.noMatch")}
-              errors={state.fieldErrors?.timezone}
+              errors={errorsFor("timezone")}
+              onValueChange={() => markEdited("timezone")}
               required
             />
             <Field data-invalid={slugErrors?.length ? true : undefined}>
@@ -191,6 +204,7 @@ export function OnboardingForm({ name, countries, timeZones, addressSuffix, acco
                   onChange={(event) => {
                     const cleaned = normalizeSlugInput(event.target.value);
                     setSlugEdited(true);
+                    markEdited("slug");
                     setTrimmed(cleaned.trimmed);
                     setSlug(cleaned.slug);
                   }}

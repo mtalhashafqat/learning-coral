@@ -42,7 +42,7 @@ export function ResendConfirmation({
 
   return (
     <form action={action} noValidate className="flex flex-col gap-3">
-      <FieldGroup>
+      <FieldGroup className={knownEmail && state.status === "idle" ? "hidden" : undefined}>
         <FormMessage state={state} />
         {knownEmail ? (
           <input type="hidden" name="email" value={knownEmail} />

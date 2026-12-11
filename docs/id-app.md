@@ -7,20 +7,42 @@ school app has a problem, and it is the only app that holds a Supabase secret ke
 
 ## Structure
 
-| Path                    | What it is                                                                 |
-| ----------------------- | -------------------------------------------------------------------------- |
-| `src/proxy.ts`          | Session refresh; signed-out visitors to sign-in, signed-in ones on         |
-| `src/app/(auth)/`       | Sign in, sign up, forgot password, check email, invitations                |
-| `src/app/(account)/`    | Account page, change password, cookie notice                               |
-| `src/app/auth/confirm/` | Where email links land (confirm sign-up, reset password)                   |
-| `src/app/continue/`     | Sends a signed-in person on: invitation, last active school, or onboarding |
-| `src/app/handoff/`      | Signs a person in to a school app address (see below)                      |
-| `src/app/sign-out/`     | Signs out everywhere (every school and device)                             |
-| `src/lib/admin.ts`      | The only Supabase client with the secret key (server only)                 |
+| Path                     | What it is                                                                 |
+| ------------------------ | -------------------------------------------------------------------------- |
+| `src/proxy.ts`           | Session refresh; signed-out visitors to sign-in, signed-in ones on         |
+| `src/app/(auth)/`        | Sign in, sign up, forgot password, check email, invitations                |
+| `src/app/(account)/`     | Account page, change password, cookie notice                               |
+| `src/app/auth/callback/` | Where Supabase's email links land (confirm sign-up, reset password)        |
+| `src/app/auth/confirm/`  | For our own email templates later (token-hash links)                       |
+| `src/app/(auth)/link/`   | "This link didn't work": expired, used, other browser, invalid; new link   |
+| `src/lib/auth-errors.ts` | Every Supabase Auth error code mapped to our own message                   |
+| `src/app/continue/`      | Sends a signed-in person on: invitation, last active school, or onboarding |
+| `src/app/handoff/`       | Signs a person in to a school app address (see below)                      |
+| `src/app/sign-out/`      | Signs out everywhere (every school and device)                             |
+| `src/lib/admin.ts`       | The only Supabase client with the secret key (server only)                 |
+
+## Email links
+
+Emails are Supabase's own (custom templates need custom SMTP). A link opens Supabase, which
+checks it and sends the browser to `/auth/callback?flow=signup|recovery`:
+
+- **Sign-up confirmed:** the person lands on sign-in with "Your email is confirmed. Sign in to
+  continue." Everyone signs in once after confirming (M's choice: it feels finished), so it also
+  works when the link is opened on another device.
+- **Password reset:** the one-time code is exchanged for a session in this browser, then
+  `/password`. Opened in another browser, the code can't be used ("Open the link in the same
+  browser").
+- **Problems** (`error_code` in the query, or after `#`, which only the browser sees): `/link`
+  explains which (expired or already used, other browser, suspended account, invalid) and offers
+  a new link.
+
+"Resend email" (60 s cooldown) sits on the check-email page, under the sign-in error "Please
+confirm your email first" and on `/link`. It answers the same whether or not the account
+exists. Signing up again with an unconfirmed email sends a new link on purpose.
 
 ## Where people go
 
-- After sign-in or email confirmation: `/continue` picks a pending invitation first, then the
+- After sign-in: `/continue` picks a pending invitation first, then the
   last school the person used (`my_home_institution()`), and onboarding when they have none.
 - A signed-in person who opens sign-in or sign-up goes straight on (to `next`, or `/continue`).
 - `/` is the account page.
@@ -84,10 +106,10 @@ Set in the dashboard (Authentication section of the project), because the MCP ca
    Redirect URLs: the id app with `/**`, plus `http://id.localhost:3002/**`.
 2. **Sign In / Providers → Email:** Email provider on, "Confirm email" on, "Secure password
    change" on. Minimum password length 10, "Lowercase, uppercase letters and digits".
-3. **Emails → Templates:** paste the bodies of `supabase/templates/confirmation.html` ("Confirm
-   sign up"), `recovery.html` ("Reset password") and `email_change.html` ("Change email
-   address"), with the subjects from `supabase/config.jsonc`. Links use `{{ .SiteURL }}`, so they
-   land on the id app.
+3. **Emails → Templates:** keep Supabase's defaults for now (editing needs custom SMTP). Once
+   SMTP is set up, paste `supabase/templates/*.html` with the subjects from
+   `supabase/config.jsonc` (commented out there) and turn them on locally too; their links land
+   on `/auth/confirm`.
 4. **API Keys:** create a secret key named `id-app` and store it only as `SUPABASE_SECRET_KEY` in
    the id Vercel project.
 5. **Rate limits / SMTP:** the built-in sender is for testing only. Add custom SMTP (in the EU,

@@ -79,7 +79,8 @@ export function SignInForm() {
       </form>
       {state.message === "emailNotConfirmed" && state.values?.email ? (
         // A separate form (forms can't nest): send the confirmation link again.
-        <CardContent className="border-t pt-6">
+        <CardContent className="flex flex-col gap-3 border-t pt-6">
+          <p className="text-sm text-muted-foreground">{t("checkEmail.notArrived")}</p>
           <ResendConfirmation email={state.values.email} />
         </CardContent>
       ) : null}
