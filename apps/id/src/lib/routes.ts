@@ -1,6 +1,6 @@
 /** Pages anyone can open, signed in or not. */
-const PUBLIC_PREFIXES = ["/auth/", "/invite", "/cookies"];
-/** Pages only for signed-out visitors; signed-in people are sent home. */
+const PUBLIC_PATHS = ["/auth/", "/invite", "/cookies", "/handoff", "/sign-out"];
+/** Pages only for signed-out visitors; signed-in people are sent on to their school. */
 const GUEST_ONLY = ["/sign-in", "/sign-up", "/forgot-password", "/check-email"];
 
 function matches(pathname: string, path: string) {
@@ -13,5 +13,5 @@ export function isGuestOnlyPath(pathname: string) {
 }
 
 export function isPublicPath(pathname: string) {
-  return isGuestOnlyPath(pathname) || PUBLIC_PREFIXES.some((path) => matches(pathname, path));
+  return isGuestOnlyPath(pathname) || PUBLIC_PATHS.some((path) => matches(pathname, path));
 }

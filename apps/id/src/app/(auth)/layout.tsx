@@ -1,6 +1,6 @@
-import { Logo } from "@/components/shell/logo";
-import { SiteFooter } from "@/components/shell/site-footer";
-import { ThemeToggle } from "@/components/shell/theme-toggle";
+import { Logo } from "@lc/core/components/shell/logo";
+import { SiteFooter } from "@lc/core/components/shell/site-footer";
+import { ThemeToggle } from "@lc/core/components/shell/theme-toggle";
 
 /** Sign-in, sign-up and password pages: a centred card without the app navigation. */
 export default function AuthLayout({ children }: LayoutProps<"/">) {

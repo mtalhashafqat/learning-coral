@@ -1,16 +1,15 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { readInviteToken } from "@/lib/auth/invite-cookie";
-import { type FormState, parseForm } from "@/lib/forms";
-import { safeNextPath } from "@/lib/safe-redirect";
-import { createClient } from "@/lib/supabase/server";
+import { type FormState, parseForm } from "@lc/core/lib/forms";
+import { safeNextPath } from "@lc/core/lib/safe-redirect";
+import { createClient } from "@lc/core/lib/supabase/server";
 import {
   forgotPasswordSchema,
   signInSchema,
   signUpSchema,
   updatePasswordSchema,
-} from "@/lib/validation/auth";
+} from "@lc/core/lib/validation/auth";
 
 // Every action validates its input on the server, whatever the browser checked, and answers
 // with translation keys only. Supabase error text is never passed to the page.
@@ -36,8 +35,8 @@ export async function signIn(_prev: FormState, formData: FormData): Promise<Form
     };
   }
 
-  const fallback = (await readInviteToken()) ? "/invite" : "/";
-  redirect(safeNextPath(next, fallback));
+  // /continue picks the destination: a pending invitation, the last active school or onboarding.
+  redirect(safeNextPath(next, "/continue"));
 }
 
 export async function signUp(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -103,11 +102,4 @@ export async function updatePassword(_prev: FormState, formData: FormData): Prom
     };
   }
   return { status: "success", message: "passwordUpdated" };
-}
-
-export async function signOut() {
-  const supabase = await createClient();
-  // "local" ends this browser's session only; other devices stay signed in.
-  await supabase.auth.signOut({ scope: "local" });
-  redirect("/sign-in");
 }

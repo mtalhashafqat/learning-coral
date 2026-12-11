@@ -14,7 +14,7 @@ const contentSecurityPolicy = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@lc/ui"],
+  transpilePackages: ["@lc/ui", "@lc/core"],
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,

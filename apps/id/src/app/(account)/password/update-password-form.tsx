@@ -12,12 +12,12 @@ import {
   CardTitle,
 } from "@lc/ui/components/card";
 import { FieldGroup } from "@lc/ui/components/field";
-import { FormMessage } from "@/components/forms/form-message";
-import { SubmitButton } from "@/components/forms/submit-button";
-import { TextField } from "@/components/forms/text-field";
+import { FormMessage } from "@lc/core/components/forms/form-message";
+import { SubmitButton } from "@lc/core/components/forms/submit-button";
+import { TextField } from "@lc/core/components/forms/text-field";
 import { updatePassword } from "@/app/(auth)/actions";
-import { initialFormState } from "@/lib/forms";
-import { PASSWORD_MIN_LENGTH } from "@/lib/validation/auth";
+import { initialFormState } from "@lc/core/lib/forms";
+import { PASSWORD_MIN_LENGTH } from "@lc/core/lib/validation/auth";
 
 export function UpdatePasswordForm() {
   const t = useTranslations("Account.password");

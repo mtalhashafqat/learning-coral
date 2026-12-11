@@ -4,8 +4,8 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ThemeProvider } from "@lc/ui/components/theme-provider";
 import { Toaster } from "@lc/ui/components/sonner";
-import { CookieConsent } from "@/components/cookie-consent";
-import { textDirection } from "@/i18n/config";
+import { CookieConsent } from "@lc/core/components/cookie-consent";
+import { textDirection } from "@lc/core/lib/i18n/config";
 import "./globals.css";
 
 // next/font downloads the font at build time and serves it from our own domain,

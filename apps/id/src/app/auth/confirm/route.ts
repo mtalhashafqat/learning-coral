@@ -1,7 +1,6 @@
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { type NextRequest, NextResponse } from "next/server";
-import { INVITE_COOKIE } from "@/lib/auth/invite-cookie";
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@lc/core/lib/supabase/server";
 
 const ALLOWED_TYPES: EmailOtpType[] = ["email", "signup", "recovery", "email_change"];
 
@@ -20,9 +19,9 @@ export async function GET(request: NextRequest) {
     const supabase = await createClient();
     const { error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash });
     if (!error) {
-      if (type === "recovery") return NextResponse.redirect(to("/account/password"));
-      const pendingInvite = request.cookies.has(INVITE_COOKIE);
-      return NextResponse.redirect(to(pendingInvite ? "/invite" : "/"));
+      if (type === "recovery") return NextResponse.redirect(to("/password"));
+      // /continue picks the destination: a pending invitation, a school or onboarding.
+      return NextResponse.redirect(to("/continue"));
     }
   }
 

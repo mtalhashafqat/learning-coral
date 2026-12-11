@@ -12,10 +12,10 @@ import {
   CardTitle,
 } from "@lc/ui/components/card";
 import { FieldGroup } from "@lc/ui/components/field";
-import { FormMessage } from "@/components/forms/form-message";
-import { SubmitButton } from "@/components/forms/submit-button";
-import { TextField } from "@/components/forms/text-field";
-import { initialFormState } from "@/lib/forms";
+import { FormMessage } from "@lc/core/components/forms/form-message";
+import { SubmitButton } from "@lc/core/components/forms/submit-button";
+import { TextField } from "@lc/core/components/forms/text-field";
+import { initialFormState } from "@lc/core/lib/forms";
 import { requestPasswordReset } from "../actions";
 
 export function ForgotPasswordForm() {

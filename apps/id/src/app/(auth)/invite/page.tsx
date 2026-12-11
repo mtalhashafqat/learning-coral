@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { Skeleton } from "@lc/ui/components/skeleton";
-import { getCurrentUser } from "@/lib/auth/session";
-import { readInviteToken } from "@/lib/auth/invite-cookie";
+import { getCurrentUser } from "@lc/core/lib/auth/session";
+import { readInviteToken } from "@/lib/invite-cookie";
 import { InviteCapture } from "./invite-capture";
 import { AcceptInvite, InviteNeedsAccount, InviteMissing } from "./invite-states";
 

@@ -13,8 +13,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@lc/ui/components/card";
-import { FormMessage } from "@/components/forms/form-message";
-import { SubmitButton } from "@/components/forms/submit-button";
+import { FormMessage } from "@lc/core/components/forms/form-message";
+import { SubmitButton } from "@lc/core/components/forms/submit-button";
 import { type AcceptInviteState, acceptInvite } from "./actions";
 
 function InviteCard({

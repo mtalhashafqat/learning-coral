@@ -1,15 +1,16 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { getCurrentUser } from "@/lib/auth/session";
+import { tenantUrl, urlConfig } from "@lc/core/lib/urls";
+import { getCurrentUser } from "@lc/core/lib/auth/session";
 import {
   clearInviteToken,
   isInviteToken,
   readInviteToken,
   storeInviteToken,
-} from "@/lib/auth/invite-cookie";
-import type { FormState } from "@/lib/forms";
-import { createClient } from "@/lib/supabase/server";
+} from "@/lib/invite-cookie";
+import type { FormState } from "@lc/core/lib/forms";
+import { createClient } from "@lc/core/lib/supabase/server";
 
 /**
  * Keeps the token from an invitation link while the person signs in or signs up. The link puts
@@ -50,6 +51,12 @@ export async function acceptInvite(): Promise<AcceptInviteState> {
   }
 
   await clearInviteToken();
-  // Home lists the institution they just joined.
-  redirect(`/?joined=${encodeURIComponent(data.institution_id)}`);
+  // Straight into the school they just joined, which becomes their last active one.
+  await supabase.rpc("set_last_institution", { p_institution_id: data.institution_id });
+  const { data: institution } = await supabase
+    .from("institutions")
+    .select("slug")
+    .eq("id", data.institution_id)
+    .single();
+  redirect(institution ? tenantUrl(urlConfig(), institution.slug, "/?joined=1") : "/continue");
 }
