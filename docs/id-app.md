@@ -7,19 +7,20 @@ web app has a problem, and it is the only app that holds a Supabase secret key.
 
 ## Structure
 
-| Path                     | What it is                                                                      |
-| ------------------------ | ------------------------------------------------------------------------------- |
-| `src/proxy.ts`           | Session refresh; signed-out visitors to sign-in, signed-in ones on              |
-| `src/app/(auth)/`        | Sign in, sign up, forgot password, check email, invitations                     |
-| `src/app/(account)/`     | Account page, change password, cookie notice                                    |
-| `src/app/auth/callback/` | Where Supabase's email links land (confirm sign-up, reset password)             |
-| `src/app/auth/confirm/`  | For our own email templates later (token-hash links)                            |
-| `src/app/(auth)/link/`   | "This link didn't work": expired, used, other browser, invalid; new link        |
-| `src/lib/auth-errors.ts` | Every Supabase Auth error code mapped to our own message                        |
-| `src/app/continue/`      | Sends a signed-in person on: invitation, last active institution, or onboarding |
-| `src/app/handoff/`       | Signs a person in to a web app address (see below)                              |
-| `src/app/sign-out/`      | Signs out everywhere (every institution and device)                             |
-| `src/lib/admin.ts`       | The only Supabase client with the secret key (server only)                      |
+| Path                             | What it is                                                                       |
+| -------------------------------- | -------------------------------------------------------------------------------- |
+| `src/proxy.ts`                   | Session refresh; signed-out visitors to sign-in, signed-in ones on               |
+| `src/app/(auth)/`                | Sign in, sign up, forgot password, check email, invitations                      |
+| `src/app/(account)/`             | Account page, change password, cookie notice                                     |
+| `src/app/auth/callback/`         | Where Supabase's email links land (confirm sign-up, reset password)              |
+| `src/app/auth/confirm/`          | For our own email templates later (token-hash links)                             |
+| `src/app/(auth)/link/`           | "This link didn't work": expired, used, other browser, invalid; new link         |
+| `src/lib/auth-errors.ts`         | Every Supabase Auth error code mapped to our own message                         |
+| `src/app/continue/`              | Sends a signed-in person on: invitation, last active institution, or Get started |
+| `src/app/(account)/get-started/` | No institution yet: join by invitation, or set up a new institution (onboarding) |
+| `src/app/handoff/`               | Signs a person in to a web app address (see below)                               |
+| `src/app/sign-out/`              | Signs out everywhere (every institution and device)                              |
+| `src/lib/admin.ts`               | The only Supabase client with the secret key (server only)                       |
 
 ## Email links
 
@@ -43,7 +44,10 @@ exists. Signing up again with an unconfirmed email sends a new link on purpose.
 ## Where people go
 
 - After sign-in: `/continue` picks a pending invitation first, then the
-  last institution the person used (`my_home_institution()`), and onboarding when they have none.
+  last institution the person used (`my_home_institution()`), and `/get-started` when they have
+  none. Get started explains that people join through their institution's invitation (the role
+  comes from it; nobody picks their own) and offers onboarding only to someone setting up a new
+  institution, who becomes its owner. Join codes come later, with admissions.
 - A signed-in person who opens sign-in or sign-up goes straight on (to `next`, or `/continue`).
 - `/` is the account page.
 
