@@ -72,8 +72,12 @@ it already has a session, and drops the parameter from the address. So after som
 accounts at id, the school app follows instead of keeping the old account's session.
 
 Sign out in the school app ends its session, then calls id's `/sign-out`, which revokes every
-session of the account. Other schools' sessions can't refresh after that and end within the
-access token lifetime (1 hour).
+session of the account. Every app's proxy (shared `updateSession` in `@lc/core`) asks the
+database on each request whether its session still exists (`public.session_is_active()`: session
+not ended or past its time limit, account not banned or deleted). So a session ended anywhere
+(sign out, sign out everywhere, a suspended account) stops working on its next request in every
+app and on every device, not when its access token expires. If the check can't be answered, the
+request is treated as signed out (fail closed) but the cookies are kept.
 
 Redirects in this app are built from `NEXT_PUBLIC_ID_URL`, never from the request's Host header.
 Server Actions that lead to a route handler or another app finish with a full page load
