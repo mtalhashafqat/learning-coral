@@ -1,7 +1,7 @@
 "use client";
 
 import "./globals.css";
-import messages from "../../messages/en.json";
+import messages from "@lc/core/messages/en.json";
 
 // Replaces the root layout when it fails, so no translation provider is available here: the
 // text comes straight from the default message file.

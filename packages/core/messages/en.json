@@ -1,0 +1,124 @@
+{
+  "App": {
+    "name": "Learning Coral",
+    "description": "The Learning Coral app for schools, teachers, students and parents.",
+    "skipToContent": "Skip to content"
+  },
+  "Common": {
+    "loading": "Loading…"
+  },
+  "Footer": {
+    "label": "Legal",
+    "copyright": "© Learning Coral",
+    "cookies": "Cookies"
+  },
+  "Theme": {
+    "label": "Change theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Same as device"
+  },
+  "Validation": {
+    "required": "This field is required.",
+    "emailInvalid": "Enter a valid email address.",
+    "nameTooShort": "Enter at least 2 characters.",
+    "nameTooLong": "Use 100 characters or fewer.",
+    "passwordTooShort": "Use at least 10 characters.",
+    "passwordTooLong": "Use 72 characters or fewer.",
+    "passwordNeedsLower": "Add a lower case letter.",
+    "passwordNeedsUpper": "Add an upper case letter.",
+    "passwordNeedsDigit": "Add a number.",
+    "passwordsDontMatch": "The passwords don't match.",
+    "passwordSameAsOld": "Choose a password you haven't used here before.",
+    "institutionNameTooLong": "Use 200 characters or fewer.",
+    "kindRequired": "Choose a type.",
+    "countryRequired": "Choose a country.",
+    "timezoneInvalid": "Choose a time zone.",
+    "slugTooShort": "Use at least 3 characters.",
+    "slugTooLong": "Use 63 characters or fewer.",
+    "slugInvalid": "Use lower case letters, numbers and single hyphens, starting and ending with a letter or number.",
+    "slugReserved": "This address is reserved. Please choose another.",
+    "slugTaken": "This address is already taken."
+  },
+  "CookieConsent": {
+    "title": "Cookies",
+    "body": "We use essential cookies to keep you signed in and secure. Optional cookies, such as analytics, stay off unless you allow them.",
+    "learnMore": "Learn more",
+    "essentialOnly": "Essential only",
+    "acceptAll": "Allow optional cookies",
+    "settings": "Cookie settings"
+  },
+  "CookiesPage": {
+    "title": "Cookies and browser storage",
+    "intro": "This is everything the Learning Coral apps store in your browser. All of it is strictly necessary for the service you asked for, so it doesn't need your consent.",
+    "caption": "Cookies and browser storage used by the app",
+    "columns": {
+      "name": "Name",
+      "purpose": "Purpose",
+      "duration": "How long",
+      "category": "Category"
+    },
+    "essential": "Essential",
+    "rows": {
+      "session": {
+        "name": "sb-…-auth-token",
+        "purpose": "Keeps you signed in.",
+        "duration": "Until you sign out"
+      },
+      "invite": {
+        "name": "lc_invite",
+        "purpose": "Remembers an invitation while you sign in or create an account.",
+        "duration": "1 hour"
+      },
+      "handoff": {
+        "name": "lc_handoff",
+        "purpose": "Makes sure a sign-in coming back from the sign-in page was started by you.",
+        "duration": "10 minutes"
+      },
+      "consent": {
+        "name": "lc_consent",
+        "purpose": "Remembers your cookie choice.",
+        "duration": "180 days"
+      },
+      "theme": {
+        "name": "theme (local storage)",
+        "purpose": "Remembers light or dark mode.",
+        "duration": "Until you clear it"
+      }
+    },
+    "optional": "We don't use optional cookies yet. If we add any, such as analytics, they will stay off until you allow them in Cookie settings."
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "body": "The page you're looking for doesn't exist or has moved.",
+    "home": "Go to home"
+  },
+  "Error": {
+    "title": "Something went wrong",
+    "body": "We couldn't load this page. Please try again.",
+    "reference": "Reference: {digest}",
+    "retry": "Try again"
+  },
+  "GlobalError": {
+    "title": "Something went wrong",
+    "body": "The app couldn't load. Please try again.",
+    "retry": "Try again"
+  },
+  "Roles": {
+    "owner": "Owner",
+    "admin": "Admin",
+    "teacher": "Teacher",
+    "parent": "Parent",
+    "student": "Student"
+  },
+  "InstitutionKinds": {
+    "school": "School",
+    "college": "College",
+    "university": "University",
+    "other": "Institution"
+  },
+  "Forms": {
+    "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
+    "somethingWentWrong": "Something went wrong. Please try again."
+  }
+}

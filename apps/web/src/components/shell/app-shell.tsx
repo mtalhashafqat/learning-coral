@@ -1,4 +1,4 @@
-import { SiteFooter } from "./site-footer";
+import { SiteFooter } from "@lc/core/components/shell/site-footer";
 import { SiteHeader } from "./site-header";
 
 /** Header, main content and footer shared by every signed-in and public page. */

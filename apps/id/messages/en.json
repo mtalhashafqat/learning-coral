@@ -1,0 +1,80 @@
+{
+  "Auth": {
+    "fields": {
+      "displayName": "Your name",
+      "email": "Email",
+      "password": "Password",
+      "passwordHint": "At least {min} characters, with upper and lower case letters and a number."
+    },
+    "signIn": {
+      "title": "Sign in",
+      "description": "Welcome back. Sign in with your email and password.",
+      "submit": "Sign in",
+      "forgotPassword": "Forgot your password?",
+      "noAccount": "Create an account"
+    },
+    "signUp": {
+      "title": "Create your account",
+      "description": "One account works for every school you belong to.",
+      "submit": "Create account",
+      "haveAccount": "Already have an account? Sign in",
+      "privacy": "We store only what we need to run your account. See <link>how we use cookies</link>."
+    },
+    "forgotPassword": {
+      "title": "Reset your password",
+      "description": "Enter your email and we'll send you a link to choose a new password.",
+      "submit": "Send reset link",
+      "back": "Back to sign in"
+    },
+    "checkEmail": {
+      "title": "Check your email",
+      "description": "We've sent you a link. Open it on this device to continue. It can take a minute to arrive, so check your spam folder too.",
+      "back": "Back to sign in"
+    }
+  },
+  "Account": {
+    "password": {
+      "title": "Change your password",
+      "description": "Choose a new password for your account.",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password",
+      "submit": "Save password",
+      "done": "Back to your account"
+    },
+    "home": {
+      "title": "Your account",
+      "institutions": "Your institutions",
+      "institutionsHint": "Open a school, college or university you belong to.",
+      "noInstitutions": "You don't belong to an institution yet. Accept an invitation, or create your own.",
+      "createInstitution": "Create an institution",
+      "security": "Sign-in and security",
+      "securityHint": "Change your password, or sign out on every device and in every school.",
+      "changePassword": "Change password",
+      "signOutEverywhere": "Sign out everywhere"
+    }
+  },
+  "Invite": {
+    "title": "Your invitation",
+    "missing": "Open the invitation link from your email to continue. Links work for a limited time.",
+    "needsAccount": "Sign in or create an account with the email address the invitation was sent to.",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "signedInAs": "You're signed in as {email}. Accept to join the institution that invited you.",
+    "accept": "Accept invitation"
+  },
+  "Forms": {
+    "invalidCredentials": "That email and password don't match an account.",
+    "emailNotConfirmed": "Please confirm your email first. Check your inbox for the link.",
+    "resetLinkSent": "If an account uses that email, a reset link is on its way.",
+    "passwordUpdated": "Your password has been changed.",
+    "reauthenticate": "For your security, please sign in again before changing your password.",
+    "linkInvalid": "That link is invalid or has expired. Please request a new one.",
+    "signInFirst": "Please sign in first.",
+    "inviteNotFound": "We couldn't find this invitation. Ask for a new link.",
+    "inviteUsed": "This invitation has already been used.",
+    "inviteRevoked": "This invitation was withdrawn. Ask for a new link.",
+    "inviteExpired": "This invitation has expired. Ask for a new link.",
+    "inviteWrongEmail": "This invitation was sent to a different email address. Sign in with that email to accept it.",
+    "inviteInstitutionInactive": "This institution isn't active at the moment."
+  }
+}

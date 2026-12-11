@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { KeyRoundIcon, LogOutIcon } from "lucide-react";
+import { CircleUserIcon, LogOutIcon } from "lucide-react";
 import { Avatar, AvatarFallback } from "@lc/ui/components/avatar";
 import { Button } from "@lc/ui/components/button";
 import {
@@ -13,7 +12,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@lc/ui/components/dropdown-menu";
-import { signOut } from "@/app/(auth)/actions";
+import { signOut } from "@/app/actions";
 
 function initials(name: string) {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -24,7 +23,16 @@ function initials(name: string) {
     .toUpperCase();
 }
 
-export function UserMenu({ displayName, email }: { displayName: string; email: string }) {
+export function UserMenu({
+  displayName,
+  email,
+  accountUrl,
+}: {
+  displayName: string;
+  email: string;
+  /** The account page in the id app. */
+  accountUrl: string;
+}) {
   const t = useTranslations("UserMenu");
   return (
     <DropdownMenu>
@@ -42,10 +50,10 @@ export function UserMenu({ displayName, email }: { displayName: string; email: s
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
-          <Link href="/account/password">
-            <KeyRoundIcon aria-hidden="true" />
-            {t("changePassword")}
-          </Link>
+          <a href={accountUrl}>
+            <CircleUserIcon aria-hidden="true" />
+            {t("account")}
+          </a>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <form action={signOut}>

@@ -1,0 +1,94 @@
+# Sign-in app (`apps/id`)
+
+`id.<domain>` holds everything about a person's account: sign up, sign in, email confirmation,
+password reset, invitations and the account page (their institutions, change password, sign out
+everywhere). It is a separate Next.js app and Vercel project, so sign-in keeps working when the
+school app has a problem, and it is the only app that holds a Supabase secret key.
+
+## Structure
+
+| Path                    | What it is                                                                 |
+| ----------------------- | -------------------------------------------------------------------------- |
+| `src/proxy.ts`          | Session refresh; signed-out visitors to sign-in, signed-in ones on         |
+| `src/app/(auth)/`       | Sign in, sign up, forgot password, check email, invitations                |
+| `src/app/(account)/`    | Account page, change password, cookie notice                               |
+| `src/app/auth/confirm/` | Where email links land (confirm sign-up, reset password)                   |
+| `src/app/continue/`     | Sends a signed-in person on: invitation, last active school, or onboarding |
+| `src/app/handoff/`      | Signs a person in to a school app address (see below)                      |
+| `src/app/sign-out/`     | Signs out everywhere (every school and device)                             |
+| `src/lib/admin.ts`      | The only Supabase client with the secret key (server only)                 |
+
+## Where people go
+
+- After sign-in or email confirmation: `/continue` picks a pending invitation first, then the
+  last school the person used (`my_home_institution()`), and onboarding when they have none.
+- A signed-in person who opens sign-in or sign-up goes straight on (to `next`, or `/continue`).
+- `/` is the account page.
+
+## Handoff: signing in to the school app
+
+Each app has its own session cookie on its own host; nothing is shared across subdomains. When
+the school app (`<slug>.<domain>` or `onboarding.<domain>`) sees a visitor without a session:
+
+1. It makes a random `state`, stores it in a short-lived httpOnly cookie on its own host
+   (path `/auth/handoff`, 10 minutes) and sends the browser to
+   `id.<domain>/handoff?return_to=<page>&state=<state>`.
+2. id checks that `return_to` is a school app address (`isWebAppUrl`: same scheme and port, a
+   valid slug or `onboarding` under the web domain; anything else is refused). If the person isn't
+   signed in at id, they sign in first and come back to the same handoff URL.
+3. id creates a one-time sign-in code for that person with the secret key
+   (`auth.admin.generateLink`, magic link type: single use, short-lived, never emailed) and
+   redirects to `<return_to origin>/auth/handoff?code=…&state=…&next=<path>`.
+4. The school app checks that `state` matches its cookie (so nobody can push their own session
+   into someone else's browser), exchanges the code with `verifyOtp`, records the school as the
+   last active one and opens `next` (a path on the same host only).
+
+Sign out in the school app ends its session, then calls id's `/sign-out`, which revokes every
+session of the account. Other schools' sessions can't refresh after that and end within the
+access token lifetime (1 hour).
+
+Redirects in this app are built from `NEXT_PUBLIC_ID_URL`, never from the request's Host header.
+Server Actions that lead to a route handler or another app finish with a full page load
+(`FormState.redirectTo` + `useFullPageRedirect`), because `redirect()` in an action fetches the
+target in the background.
+
+## Environment variables
+
+| Name                                   | Where       | Notes                                                                 |
+| -------------------------------------- | ----------- | --------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`             | id, web     | Public                                                                |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | id, web     | Public                                                                |
+| `NEXT_PUBLIC_ID_URL`                   | id, web     | e.g. `https://id.learningcoral.com`                                   |
+| `NEXT_PUBLIC_WEB_URL`                  | id, web     | e.g. `https://learningcoral.com` (schools are subdomains of its host) |
+| `NEXT_PUBLIC_TENANT_MODE`              | id, web     | `subdomain`, or `query` on `*.vercel.app`                             |
+| `SUPABASE_SECRET_KEY`                  | **id only** | Secret. Server only, never `NEXT_PUBLIC_`                             |
+
+On `*.vercel.app` (no wildcard subdomains) the web app runs in `query` mode: schools open as
+`?tenant=<slug>` (remembered in the `lc_tenant` cookie) and onboarding at `/onboarding`.
+
+## Local development
+
+```bash
+supabase start                          # Auth site URL is http://id.localhost:3002
+cp apps/id/.env.example apps/id/.env.local    # SUPABASE_SECRET_KEY from `supabase status`
+cp apps/web/.env.example apps/web/.env.local
+pnpm dev:id    # http://id.localhost:3002
+pnpm dev:web   # http://<slug>.localhost:3000, onboarding at http://onboarding.localhost:3000
+```
+
+## Hosted Supabase Auth settings
+
+Set in the dashboard (Authentication section of the project), because the MCP can't:
+
+1. **URL Configuration:** Site URL = the id app (dev: `https://learning-coral-id.vercel.app`).
+   Redirect URLs: the id app with `/**`, plus `http://id.localhost:3002/**`.
+2. **Sign In / Providers → Email:** Email provider on, "Confirm email" on, "Secure password
+   change" on. Minimum password length 10, "Lowercase, uppercase letters and digits".
+3. **Emails → Templates:** paste the bodies of `supabase/templates/confirmation.html` ("Confirm
+   sign up"), `recovery.html` ("Reset password") and `email_change.html` ("Change email
+   address"), with the subjects from `supabase/config.jsonc`. Links use `{{ .SiteURL }}`, so they
+   land on the id app.
+4. **API Keys:** create a secret key named `id-app` and store it only as `SUPABASE_SECRET_KEY` in
+   the id Vercel project.
+5. **Rate limits / SMTP:** the built-in sender is for testing only. Add custom SMTP (in the EU,
+   for GDPR) before real users sign up.
