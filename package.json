@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "turbo run dev",
     "dev:web": "turbo run dev --filter=@lc/web",
+    "dev:id": "turbo run dev --filter=@lc/id",
     "dev:site": "turbo run dev --filter=@lc/site",
     "dev:mobile": "pnpm --filter @lc/mobile start",
     "build": "turbo run build",

@@ -16,6 +16,7 @@
 | -------- | ------------------------------------------- | ----------------------------- |
 | Vercel   | `apps/web` (project `learning-coral-web`)   | Functions in fra1 (Frankfurt) |
 | Vercel   | `apps/site` (project `learning-coral-site`) | Functions in fra1 (Frankfurt) |
+| Vercel   | `apps/id` (project `learning-coral-id`)     | Functions in fra1 (Frankfurt) |
 | Supabase | Postgres, Auth, Storage                     | eu-central-1 (Frankfurt)      |
 | Expo/EAS | Mobile builds (later)                       | –                             |
 
