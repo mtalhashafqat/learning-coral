@@ -15,7 +15,7 @@ import {
 } from "@lc/ui/components/card";
 import { requireUser } from "@lc/core/lib/auth/session";
 import { getMyInstitutions } from "@lc/core/lib/institutions";
-import { onboardingUrl, tenantUrl, urlConfig } from "@lc/core/lib/urls";
+import { onboardingUrl, tenantUrl, urlConfig, withSignInSync } from "@lc/core/lib/urls";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Account.home");
@@ -53,7 +53,7 @@ export default async function AccountPage() {
                 <li key={institution.id} className="flex items-center gap-3 py-2">
                   <BuildingIcon className="size-4 text-muted-foreground" aria-hidden="true" />
                   <a
-                    href={tenantUrl(config, institution.slug)}
+                    href={withSignInSync(tenantUrl(config, institution.slug))}
                     className="font-medium underline-offset-4 hover:underline"
                   >
                     {institution.name}
@@ -72,7 +72,7 @@ export default async function AccountPage() {
         </CardContent>
         <CardFooter>
           <Button asChild variant="outline">
-            <a href={onboardingUrl(config)}>
+            <a href={withSignInSync(onboardingUrl(config))}>
               <PlusIcon data-icon="inline-start" aria-hidden="true" />
               {t("createInstitution")}
             </a>

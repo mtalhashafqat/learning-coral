@@ -62,8 +62,14 @@ the school app (`<slug>.<domain>` or `onboarding.<domain>`) sees a visitor witho
    (`auth.admin.generateLink`, magic link type: single use, short-lived, never emailed) and
    redirects to `<return_to origin>/auth/handoff?code=…&state=…&next=<path>`.
 4. The school app checks that `state` matches its cookie (so nobody can push their own session
-   into someone else's browser), exchanges the code with `verifyOtp`, records the school as the
-   last active one and opens `next` (a path on the same host only).
+   into someone else's browser), ends any session it already had, exchanges the code with
+   `verifyOtp`, records the school as the last active one and opens `next` (a path on the same
+   host only).
+
+**id is the source of truth for who is signed in.** Every link and redirect from id into the
+school app carries `?lc_sync=1` (`withSignInSync`). The school app then runs the handoff even when
+it already has a session, and drops the parameter from the address. So after someone switches
+accounts at id, the school app follows instead of keeping the old account's session.
 
 Sign out in the school app ends its session, then calls id's `/sign-out`, which revokes every
 session of the account. Other schools' sessions can't refresh after that and end within the
@@ -71,8 +77,9 @@ access token lifetime (1 hour).
 
 Redirects in this app are built from `NEXT_PUBLIC_ID_URL`, never from the request's Host header.
 Server Actions that lead to a route handler or another app finish with a full page load
-(`FormState.redirectTo` + `useFullPageRedirect`), because `redirect()` in an action fetches the
-target in the background.
+(`FormState.redirectTo` + `useRedirectingForm`, which also keeps the form filled in and disabled
+until the next page opens), because `redirect()` in an action fetches the target in the
+background.
 
 ## Environment variables
 

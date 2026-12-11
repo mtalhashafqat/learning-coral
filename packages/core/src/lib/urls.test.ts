@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { type UrlConfig, idUrl, isWebAppUrl, onboardingUrl, tenantUrl } from "./urls";
+import {
+  type UrlConfig,
+  idUrl,
+  isWebAppUrl,
+  onboardingUrl,
+  tenantUrl,
+  withSignInSync,
+} from "./urls";
 
 const prod: UrlConfig = {
   idUrl: "https://id.learningcoral.com",
@@ -47,5 +54,16 @@ describe("app addresses", () => {
       expect(isWebAppUrl(prod, url), url).toBe(false);
     }
     expect(isWebAppUrl(preview, "https://other.vercel.app/")).toBe(false);
+  });
+});
+
+describe("withSignInSync", () => {
+  it("marks a school app address to take over the id app's account", () => {
+    expect(withSignInSync("https://greenfield.learningcoral.com/")).toBe(
+      "https://greenfield.learningcoral.com/?lc_sync=1",
+    );
+    expect(withSignInSync("https://web.vercel.app/?tenant=greenfield&joined=1")).toBe(
+      "https://web.vercel.app/?tenant=greenfield&joined=1&lc_sync=1",
+    );
   });
 });

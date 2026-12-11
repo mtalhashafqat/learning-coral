@@ -32,6 +32,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
             <h1>{t("noAccess.title")}</h1>
           </CardTitle>
           <CardDescription>{t("noAccess.body")}</CardDescription>
+          <CardDescription>{t("noAccess.signedInAs", { email: user.email })}</CardDescription>
         </CardHeader>
         <CardFooter>
           <Button asChild variant="outline">

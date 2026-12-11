@@ -20,6 +20,7 @@
     "noAccess": {
       "title": "You don't have access here",
       "body": "Your account isn't a member of this institution. If you think it should be, ask them for an invitation.",
+      "signedInAs": "You're signed in as {email}.",
       "account": "Go to your account"
     }
   },

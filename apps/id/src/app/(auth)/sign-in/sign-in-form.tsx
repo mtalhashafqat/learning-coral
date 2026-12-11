@@ -1,6 +1,5 @@
 "use client";
 
-import { useActionState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -16,7 +15,7 @@ import { FieldGroup } from "@lc/ui/components/field";
 import { FormMessage } from "@lc/core/components/forms/form-message";
 import { SubmitButton } from "@lc/core/components/forms/submit-button";
 import { TextField } from "@lc/core/components/forms/text-field";
-import { useFullPageRedirect } from "@lc/core/components/forms/use-full-page-redirect";
+import { useRedirectingForm } from "@lc/core/components/forms/use-redirecting-form";
 import { initialFormState } from "@lc/core/lib/forms";
 import { signIn } from "../actions";
 import { ResendConfirmation } from "@/components/resend-confirmation";
@@ -24,8 +23,8 @@ import { ResendConfirmation } from "@/components/resend-confirmation";
 export function SignInForm() {
   const t = useTranslations("Auth");
   const params = useSearchParams();
-  const [state, action] = useActionState(signIn, initialFormState);
-  useFullPageRedirect(state);
+  // Stays filled in and disabled until the next page has opened.
+  const { state, busy, formProps } = useRedirectingForm(signIn, initialFormState);
   // Back from a confirmation link: the email is confirmed, now sign in once.
   const confirmed = params.get("confirmed") === "1";
 
@@ -37,36 +36,39 @@ export function SignInForm() {
         </CardTitle>
         <CardDescription>{t("signIn.description")}</CardDescription>
       </CardHeader>
-      <form action={action} noValidate>
+      <form {...formProps} noValidate aria-busy={busy}>
         <CardContent>
-          <FieldGroup>
-            {confirmed && state.status === "idle" ? (
-              <FormMessage state={{ status: "success", message: "emailConfirmed" }} />
-            ) : (
-              <FormMessage state={state} />
-            )}
-            <input type="hidden" name="next" value={params.get("next") ?? ""} />
-            <TextField
-              name="email"
-              type="email"
-              label={t("fields.email")}
-              autoComplete="email"
-              required
-              defaultValue={state.values?.email}
-              errors={state.fieldErrors?.email}
-            />
-            <TextField
-              name="password"
-              type="password"
-              label={t("fields.password")}
-              autoComplete="current-password"
-              required
-              errors={state.fieldErrors?.password}
-            />
-          </FieldGroup>
+          {/* A disabled fieldset disables every field in it; `contents` keeps the layout. */}
+          <fieldset disabled={busy} className="contents">
+            <FieldGroup>
+              {confirmed && state.status === "idle" ? (
+                <FormMessage state={{ status: "success", message: "emailConfirmed" }} />
+              ) : (
+                <FormMessage state={state} />
+              )}
+              <input type="hidden" name="next" value={params.get("next") ?? ""} />
+              <TextField
+                name="email"
+                type="email"
+                label={t("fields.email")}
+                autoComplete="email"
+                required
+                defaultValue={state.values?.email}
+                errors={state.fieldErrors?.email}
+              />
+              <TextField
+                name="password"
+                type="password"
+                label={t("fields.password")}
+                autoComplete="current-password"
+                required
+                errors={state.fieldErrors?.password}
+              />
+            </FieldGroup>
+          </fieldset>
         </CardContent>
         <CardFooter className="mt-6 flex flex-col items-stretch gap-3">
-          <SubmitButton>{t("signIn.submit")}</SubmitButton>
+          <SubmitButton pending={busy}>{t("signIn.submit")}</SubmitButton>
           <div className="flex flex-wrap justify-between gap-2 text-sm">
             <Link href="/forgot-password" className="underline underline-offset-4">
               {t("signIn.forgotPassword")}

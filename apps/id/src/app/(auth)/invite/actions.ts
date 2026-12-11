@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { tenantUrl, urlConfig } from "@lc/core/lib/urls";
+import { tenantUrl, urlConfig, withSignInSync } from "@lc/core/lib/urls";
 import { getCurrentUser } from "@lc/core/lib/auth/session";
 import {
   clearInviteToken,
@@ -62,6 +62,8 @@ export async function acceptInvite(): Promise<AcceptInviteState> {
   // An absolute address in the school app, which the browser opens as a page. (A redirect to a
   // route handler here, like /continue, would be fetched in the background instead.)
   redirect(
-    institution ? tenantUrl(urlConfig(), institution.slug, "/?joined=1") : await homeDestination(),
+    institution
+      ? withSignInSync(tenantUrl(urlConfig(), institution.slug, "/?joined=1"))
+      : await homeDestination(),
   );
 }
