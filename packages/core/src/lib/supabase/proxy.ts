@@ -40,5 +40,19 @@ export async function updateSession(request: NextRequest, requestHeaders: Header
   // Don't put code between creating the client and this call: it refreshes an expired session.
   // getClaims() verifies the access token's signature, unlike getSession().
   const { data } = await supabase.auth.getClaims();
-  return { response, signedIn: Boolean(data?.claims?.sub) };
+  if (!data?.claims?.sub) return { response, signedIn: false };
+
+  // A valid signature doesn't mean the session still exists: it may have been signed out on
+  // another app or device ("everywhere"), or the account suspended. Ask the database.
+  const { data: active, error } = await supabase.rpc("session_is_active");
+  if (error) {
+    // Can't tell right now: treat as signed out for this request, but keep the cookies.
+    return { response, signedIn: false };
+  }
+  if (!active) {
+    // Ended elsewhere: drop this app's cookies too.
+    await supabase.auth.signOut({ scope: "local" });
+    return { response, signedIn: false };
+  }
+  return { response, signedIn: true };
 }

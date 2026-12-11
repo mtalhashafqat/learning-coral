@@ -277,6 +277,7 @@ export type Database = {
           slug: string;
         }[];
       };
+      session_is_active: { Args: never; Returns: boolean };
       set_last_institution: {
         Args: { p_institution_id: string };
         Returns: undefined;
