@@ -64,7 +64,7 @@ export function CookieConsent() {
           </p>
         </div>
         {/* Both choices look the same: refusing must be as easy as accepting. */}
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button variant="outline" onClick={() => saveConsent(false)}>
             {t("essentialOnly")}
           </Button>
