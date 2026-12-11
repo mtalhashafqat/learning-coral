@@ -7,7 +7,15 @@ describe("route access", () => {
       expect(isPublicPath(path)).toBe(true);
       expect(isGuestOnlyPath(path)).toBe(true);
     }
-    for (const path of ["/auth/confirm", "/invite", "/cookies", "/handoff", "/sign-out"]) {
+    for (const path of [
+      "/auth/confirm",
+      "/auth/callback",
+      "/link",
+      "/invite",
+      "/cookies",
+      "/handoff",
+      "/sign-out",
+    ]) {
       expect(isPublicPath(path)).toBe(true);
       expect(isGuestOnlyPath(path)).toBe(false);
     }

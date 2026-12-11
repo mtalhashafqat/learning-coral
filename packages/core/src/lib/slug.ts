@@ -92,3 +92,39 @@ export function slugify(name: string): string {
     .slice(0, SLUG_MAX_LENGTH)
     .replace(/-+$/g, "");
 }
+
+/**
+ * Cleans what someone types or pastes into the web address field. People often paste a whole
+ * address ("https://www.greenfield.edu.pk/home"), so only its first part is kept, and
+ * `trimmed` says so the form can explain. Spaces and underscores become hyphens and other
+ * characters are dropped; a trailing hyphen stays so typing "green-" isn't fought.
+ */
+export function normalizeSlugInput(raw: string): { slug: string; trimmed: boolean } {
+  let value = raw
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLowerCase();
+  let trimmed = false;
+
+  const withoutScheme = value.replace(/^[a-z][a-z0-9+.-]*:\/\//, "");
+  if (withoutScheme !== value) trimmed = true;
+  value = withoutScheme;
+
+  const slash = value.indexOf("/");
+  if (slash !== -1) {
+    value = value.slice(0, slash);
+    trimmed = true;
+  }
+  if (value.includes(".")) {
+    const labels = value.split(".").filter(Boolean);
+    value = (labels[0] === "www" ? labels[1] : labels[0]) ?? "";
+    trimmed = true;
+  }
+
+  value = value
+    .replace(/[\s_]+/g, "-")
+    .replace(/[^a-z0-9-]/g, "")
+    .slice(0, SLUG_MAX_LENGTH);
+  return { slug: value, trimmed };
+}

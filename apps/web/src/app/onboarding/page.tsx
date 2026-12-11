@@ -35,7 +35,8 @@ async function Onboarding() {
         value: zone,
         label: zone.replaceAll("_", " "),
       }))}
-      addressSuffix={config.tenantMode === "subdomain" ? `.${host}` : null}
+      // Shown as it will look on the real domain, also on previews (which use ?tenant=).
+      addressSuffix={`.${host}`}
       accountUrl={idUrl(config)}
     />
   );

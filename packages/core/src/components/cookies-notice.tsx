@@ -1,6 +1,15 @@
 import { useTranslations } from "next-intl";
 
-const ROWS = ["session", "invite", "handoff", "consent", "theme"] as const;
+const ROWS = [
+  "session",
+  "authFlow",
+  "invite",
+  "signupEmail",
+  "handoff",
+  "tenant",
+  "consent",
+  "theme",
+] as const;
 
 /** What the app stores in the browser and why. Keep it in step with what the code sets. */
 export function CookiesNotice() {

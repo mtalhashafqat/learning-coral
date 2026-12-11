@@ -65,15 +65,30 @@
         "purpose": "Keeps you signed in.",
         "duration": "Until you sign out"
       },
+      "authFlow": {
+        "name": "sb-…-auth-token-code-verifier",
+        "purpose": "Lets an email link (confirm email, reset password) finish the step you started in this browser.",
+        "duration": "Until the link is used"
+      },
       "invite": {
         "name": "lc_invite",
         "purpose": "Remembers an invitation while you sign in or create an account.",
+        "duration": "1 hour"
+      },
+      "signupEmail": {
+        "name": "lc_signup_email",
+        "purpose": "Remembers the email you signed up with, so you can ask for the confirmation email again.",
         "duration": "1 hour"
       },
       "handoff": {
         "name": "lc_handoff",
         "purpose": "Makes sure a sign-in coming back from the sign-in page was started by you.",
         "duration": "10 minutes"
+      },
+      "tenant": {
+        "name": "lc_tenant",
+        "purpose": "On test addresses only: remembers which school you opened.",
+        "duration": "Until you close the browser"
       },
       "consent": {
         "name": "lc_consent",

@@ -19,13 +19,15 @@ import { TextField } from "@lc/core/components/forms/text-field";
 import { useFullPageRedirect } from "@lc/core/components/forms/use-full-page-redirect";
 import { initialFormState } from "@lc/core/lib/forms";
 import { signIn } from "../actions";
+import { ResendConfirmation } from "@/components/resend-confirmation";
 
 export function SignInForm() {
   const t = useTranslations("Auth");
   const params = useSearchParams();
   const [state, action] = useActionState(signIn, initialFormState);
   useFullPageRedirect(state);
-  const linkError = params.get("error") === "link";
+  // Back from a confirmation link: the email is confirmed, now sign in once.
+  const confirmed = params.get("confirmed") === "1";
 
   return (
     <Card>
@@ -38,8 +40,8 @@ export function SignInForm() {
       <form action={action} noValidate>
         <CardContent>
           <FieldGroup>
-            {linkError && state.status === "idle" ? (
-              <FormMessage state={{ status: "error", message: "linkInvalid" }} />
+            {confirmed && state.status === "idle" ? (
+              <FormMessage state={{ status: "success", message: "emailConfirmed" }} />
             ) : (
               <FormMessage state={state} />
             )}
@@ -75,6 +77,13 @@ export function SignInForm() {
           </div>
         </CardFooter>
       </form>
+      {state.message === "emailNotConfirmed" && state.values?.email ? (
+        // A separate form (forms can't nest): send the confirmation link again.
+        <CardContent className="flex flex-col gap-3 border-t pt-6">
+          <p className="text-sm text-muted-foreground">{t("checkEmail.notArrived")}</p>
+          <ResendConfirmation email={state.values.email} />
+        </CardContent>
+      ) : null}
     </Card>
   );
 }

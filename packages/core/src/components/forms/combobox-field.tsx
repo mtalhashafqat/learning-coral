@@ -30,6 +30,7 @@ type ComboboxFieldProps = {
   description?: string;
   errors?: ValidationKey[];
   required?: boolean;
+  onValueChange?: (value: string) => void;
 };
 
 /**
@@ -47,6 +48,7 @@ export function ComboboxField({
   description,
   errors,
   required,
+  onValueChange,
 }: ComboboxFieldProps) {
   const t = useTranslations("Validation");
   const id = useId();
@@ -95,6 +97,7 @@ export function ComboboxField({
                     value={`${option.label} ${option.value}`}
                     onSelect={() => {
                       setValue(option.value);
+                      onValueChange?.(option.value);
                       setOpen(false);
                     }}
                   >

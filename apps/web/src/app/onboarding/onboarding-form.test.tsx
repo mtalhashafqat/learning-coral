@@ -40,11 +40,21 @@ describe("owner onboarding", () => {
       target: { value: "Greenfield School" },
     });
     expect(screen.getByLabelText("Web address")).toHaveValue("greenfield-school");
-    expect(
-      screen.getByText("Your institution will be at greenfield-school.learningcoral.test"),
-    ).toBeInTheDocument();
+    expect(screen.getByText(".learningcoral.test")).toBeInTheDocument();
     vi.useRealTimers();
     expect(await axeViolations(container)).toEqual([]);
+  });
+
+  it("keeps only the first part of a pasted address and says so", () => {
+    checkSlug.mockResolvedValue({ slug: "greenfield", status: "available" });
+    renderForm();
+    fireEvent.change(screen.getByLabelText("Web address"), {
+      target: { value: "https://www.greenfield.edu.pk/home" },
+    });
+    expect(screen.getByLabelText("Web address")).toHaveValue("greenfield");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "We kept only “greenfield” from the address you entered.",
+    );
   });
 
   it("checks the address as it's typed and shows the answer", async () => {
