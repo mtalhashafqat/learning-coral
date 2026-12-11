@@ -14,9 +14,13 @@
   },
   "Theme": {
     "label": "Change theme",
+    "mode": "Appearance",
     "light": "Light",
     "dark": "Dark",
-    "system": "Same as device"
+    "system": "Same as device",
+    "palette": "Color",
+    "coral": "Coral",
+    "zinc": "Zinc"
   },
   "Validation": {
     "required": "This field is required.",
