@@ -10,7 +10,9 @@ on the default **zinc** theme (black and white), with light and dark modes.
 - **Themes:** `ThemeProvider` (next-themes) follows the system setting; an explicit choice is
   kept in `localStorage` only.
 - **Components so far:** button, input, label, field (form field), separator, card, dialog,
-  sonner (toasts).
+  sonner (toasts), alert, avatar, badge, dropdown-menu, skeleton, spinner.
+- **Right-to-left ready:** `components.json` has `"rtl": true`, so the CLI writes logical classes
+  (`ms-`, `pe-`, `text-start`) instead of `ml-`, `pr-`, `text-left`. Do the same in app code.
 
 ## Rules
 
