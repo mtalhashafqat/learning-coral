@@ -1,109 +1,81 @@
-import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { BuildingIcon, CircleCheckIcon } from "lucide-react";
+import { CircleCheckIcon } from "lucide-react";
 import { Alert, AlertDescription } from "@lc/ui/components/alert";
 import { Badge } from "@lc/ui/components/badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@lc/ui/components/card";
-import { requireUser } from "@/lib/auth/session";
-import { createClient } from "@/lib/supabase/server";
-import type { Enums } from "@/lib/supabase/database.types";
-import { TENANT_HEADER } from "@/lib/tenant";
-
-type InstitutionWithRoles = {
-  id: string;
-  name: string;
-  slug: string;
-  kind: Enums<"institution_kind">;
-  roles: Enums<"member_role">[];
-};
-
-async function getMyInstitutions(userId: string): Promise<InstitutionWithRoles[]> {
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("memberships")
-    .select("role, institution:institutions!inner(id, name, slug, kind)")
-    .eq("user_id", userId);
-  if (error) throw new Error("Could not load memberships", { cause: error });
-
-  const byId = new Map<string, InstitutionWithRoles>();
-  for (const { role, institution } of data) {
-    const entry = byId.get(institution.id) ?? { ...institution, roles: [] };
-    entry.roles.push(role);
-    byId.set(institution.id, entry);
-  }
-  return [...byId.values()].sort((a, b) => a.name.localeCompare(b.name));
-}
+import { Button } from "@lc/ui/components/button";
+import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@lc/ui/components/card";
+import { requireUser } from "@lc/core/lib/auth/session";
+import { getMyInstitutions } from "@lc/core/lib/institutions";
+import { idUrl, urlConfig } from "@lc/core/lib/urls";
+import { getTenantSlug } from "@/lib/tenant-context";
 
 export default async function HomePage({ searchParams }: PageProps<"/">) {
-  const user = await requireUser();
+  const config = urlConfig();
+  const user = await requireUser(() => redirect(idUrl(config, "/continue")));
+  const tenant = await getTenantSlug();
+  if (!tenant) redirect(idUrl(config, "/continue"));
+
   const t = await getTranslations("Home");
   const tRoles = await getTranslations("Roles");
   const tKinds = await getTranslations("InstitutionKinds");
-  const tenant = (await headers()).get(TENANT_HEADER);
+  // Row-level security returns only institutions this person belongs to, so "doesn't exist"
+  // and "not yours" look the same: nobody can probe which schools exist.
+  const institution = (await getMyInstitutions(user.id)).find((i) => i.slug === tenant);
 
-  const all = await getMyInstitutions(user.id);
-  // On a school's own subdomain, show only that school. Row-level security means people only
-  // ever get back institutions they belong to, so "not found" and "no access" look the same.
-  const institutions = tenant ? all.filter((i) => i.slug === tenant) : all;
-  // Set after accepting an invitation, to confirm which institution they joined.
-  const { joined } = await searchParams;
-  const joinedInstitution = all.find((i) => i.id === joined);
+  if (!institution) {
+    return (
+      <Card className="mx-auto w-full max-w-lg">
+        <CardHeader>
+          <CardTitle>
+            <h1>{t("noAccess.title")}</h1>
+          </CardTitle>
+          <CardDescription>{t("noAccess.body")}</CardDescription>
+        </CardHeader>
+        <CardFooter>
+          <Button asChild variant="outline">
+            <a href={idUrl(config)}>{t("noAccess.account")}</a>
+          </Button>
+        </CardFooter>
+      </Card>
+    );
+  }
 
+  const { joined, created } = await searchParams;
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold">{t("welcome", { name: user.displayName })}</h1>
-        <p className="text-muted-foreground">{t("intro")}</p>
-      </div>
-
-      {joinedInstitution ? (
+      {joined || created ? (
         <Alert>
           <CircleCheckIcon aria-hidden="true" />
-          <AlertDescription>{t("joined", { name: joinedInstitution.name })}</AlertDescription>
+          <AlertDescription>
+            {created
+              ? t("created", { name: institution.name })
+              : t("joined", { name: institution.name })}
+          </AlertDescription>
         </Alert>
       ) : null}
 
-      {institutions.length === 0 ? (
-        <Card>
-          <CardHeader>
-            <CardTitle>
-              <h2>{tenant ? t("noAccess.title") : t("empty.title")}</h2>
-            </CardTitle>
-            <CardDescription>{tenant ? t("noAccess.body") : t("empty.body")}</CardDescription>
-          </CardHeader>
-        </Card>
-      ) : (
-        <section aria-labelledby="institutions-heading" className="flex flex-col gap-3">
-          <h2 id="institutions-heading" className="text-lg font-medium">
-            {t("institutions")}
-          </h2>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {institutions.map((institution) => (
-              <li key={institution.id}>
-                <Card className="h-full">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <BuildingIcon className="size-4 text-muted-foreground" aria-hidden="true" />
-                      <h3>{institution.name}</h3>
-                    </CardTitle>
-                    <CardDescription>{tKinds(institution.kind)}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="sr-only">{t("yourRoles")}</p>
-                    <ul className="flex flex-wrap gap-1.5">
-                      {institution.roles.map((role) => (
-                        <li key={role}>
-                          <Badge>{tRoles(role)}</Badge>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <div className="flex flex-col gap-2">
+        <p className="text-sm text-muted-foreground">{tKinds(institution.kind)}</p>
+        <h1 className="text-2xl font-semibold">{institution.name}</h1>
+        <p className="text-muted-foreground">{t("welcome", { name: user.displayName })}</p>
+        <ul className="flex flex-wrap gap-1.5" aria-label={t("yourRoles")}>
+          {institution.roles.map((role) => (
+            <li key={role}>
+              <Badge>{tRoles(role)}</Badge>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>
+            <h2>{t("gettingStarted.title")}</h2>
+          </CardTitle>
+          <CardDescription>{t("gettingStarted.body")}</CardDescription>
+        </CardHeader>
+      </Card>
     </div>
   );
 }

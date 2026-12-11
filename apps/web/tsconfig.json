@@ -20,6 +20,8 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
+      "@lc/core/messages/*": ["../../packages/core/messages/*"],
+      "@lc/core/*": ["../../packages/core/src/*"],
       "@lc/ui/*": ["../../packages/ui/src/*"]
     }
   },
