@@ -8,18 +8,18 @@ const STATE_PATTERN = /^[A-Za-z0-9_-]{32,128}$/;
 const noStore = { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" };
 
 /**
- * Signs a person in to a school app address (a school, or onboarding) from their central
+ * Signs a person in to a web app address (an institution, or onboarding) from their central
  * session here, like "Sign in with Google":
  *
- * 1. The school app sends people without a session here with `return_to` (where they were
+ * 1. The web app sends people without a session here with `return_to` (where they were
  *    going) and `state` (a random value it also stored in a cookie on its own address).
  * 2. Signed out? They sign in first and come back.
- * 3. We create a one-time sign-in code for that person and send them to the school app's
+ * 3. We create a one-time sign-in code for that person and send them to the web app's
  *    /auth/handoff with it. The code works once, for that person only.
- * 4. The school app checks `state` against its cookie (so nobody can push their own code onto
+ * 4. The web app checks `state` against its cookie (so nobody can push their own code onto
  *    someone else's browser) and swaps the code for its own session.
  *
- * Only addresses of the school app are accepted, never other sites.
+ * Only addresses of the web app are accepted, never other sites.
  */
 export async function GET(request: NextRequest) {
   const returnTo = request.nextUrl.searchParams.get("return_to") ?? "";

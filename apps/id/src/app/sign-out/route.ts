@@ -3,9 +3,9 @@ import { createClient } from "@lc/core/lib/supabase/server";
 import { here } from "@/lib/here";
 
 /**
- * Signs out everywhere: ends every session of this account (all schools, all devices). Sessions
- * in the school apps can't refresh after this, and their current access ends within the access
- * token's lifetime. The school app's own sign-out ends its session first, then comes here.
+ * Signs out everywhere: ends every session of this account (all institutions, all devices). Sessions
+ * in the web apps can't refresh after this, and their current access ends within the access
+ * token's lifetime. The web app's own sign-out ends its session first, then comes here.
  */
 async function signOutEverywhere() {
   const supabase = await createClient();

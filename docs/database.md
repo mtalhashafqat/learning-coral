@@ -18,7 +18,7 @@ CI runs the same tests on every push and pull request.
 ## Tenancy model
 
 One shared database. Every institution (tenant) is walled off from the others by row-level
-security, enforced inside Postgres, so a bug in an app can't leak another school's data.
+security, enforced inside Postgres, so a bug in an app can't leak another institution's data.
 
 | Table          | What it holds                                                               |
 | -------------- | --------------------------------------------------------------------------- |

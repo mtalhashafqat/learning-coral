@@ -3,7 +3,7 @@ import { getCurrentUser } from "@lc/core/lib/auth/session";
 import { homeDestination } from "@/lib/destination";
 import { here } from "@/lib/here";
 
-/** Sends a signed-in person where they belong: invitation, last active school or onboarding. */
+/** Sends a signed-in person where they belong: invitation, last active institution or onboarding. */
 export async function GET() {
   const user = await getCurrentUser();
   const destination = user ? await homeDestination() : "/sign-in";

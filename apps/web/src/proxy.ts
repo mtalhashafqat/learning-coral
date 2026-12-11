@@ -13,12 +13,12 @@ import { handoffCookieName, newHandoffState } from "@/lib/handoff";
 
 /** Pages that work without a session on this address. */
 const PUBLIC_PATHS = ["/auth/", "/cookies"];
-/** Remembers the school on hosts without subdomains (previews), set from ?tenant=. */
+/** Remembers the institution on hosts without subdomains (previews), set from ?tenant=. */
 const TENANT_COOKIE = "lc_tenant";
 
 /**
- * Runs before every page of the school app:
- * 1. Works out which school (subdomain, or ?tenant= on previews) or onboarding this is.
+ * Runs before every page of the web app:
+ * 1. Works out which institution (subdomain, or ?tenant= on previews) or onboarding this is.
  * 2. Refreshes the Supabase session for this address.
  * 3. No session yet, or arriving from the id app (?lc_sync=1)? Starts the sign-in handoff with
  *    the id app, so this address uses the account signed in there.
@@ -36,7 +36,7 @@ export async function proxy(request: NextRequest) {
   let pickedTenant: string | null = null;
 
   if (config.tenantMode === "query") {
-    // ?tenant=slug picks a school on preview addresses; a cookie remembers it for later pages.
+    // ?tenant=slug picks an institution on preview addresses; a cookie remembers it for later pages.
     // No redirect to strip it: a redirect here would break client-side navigations.
     const picked = request.nextUrl.searchParams.get(TENANT_QUERY_PARAM);
     pickedTenant = picked !== null && isValidSlug(picked) ? picked : null;
@@ -78,7 +78,7 @@ export async function proxy(request: NextRequest) {
     return startHandoff(request.url, config.idUrl, response, request);
   }
 
-  // The bare address isn't a school: let the id app pick one (or onboarding).
+  // The bare address isn't an institution: let the id app pick one (or onboarding).
   if (signedIn && !tenant && !onboarding && !isPublic) {
     return withSessionCookies(NextResponse.redirect(idUrl(config, "/continue")), response);
   }

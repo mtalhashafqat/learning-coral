@@ -1,4 +1,4 @@
-/** Cookie (on the school app's address) holding the `state` of a sign-in handoff in progress. */
+/** Cookie (on the web app's address) holding the `state` of a sign-in handoff in progress. */
 export const HANDOFF_COOKIE_PREFIX = "lc_handoff_";
 export const HANDOFF_STATE_PATTERN = /^[A-Za-z0-9_-]{43}$/;
 

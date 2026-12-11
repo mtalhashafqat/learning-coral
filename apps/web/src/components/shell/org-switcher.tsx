@@ -27,13 +27,14 @@ export function OrgSwitcher({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className="max-w-64" aria-label={t("open")}>
+        {/* Shrinks (the name is truncated) so the header never overflows on narrow screens. */}
+        <Button variant="ghost" className="max-w-full min-w-0 sm:max-w-64" aria-label={t("open")}>
           <BuildingIcon data-icon="inline-start" aria-hidden="true" />
           <span className="truncate">{current?.name ?? t("choose")}</span>
           <ChevronsUpDownIcon data-icon="inline-end" aria-hidden="true" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="min-w-64">
+      <DropdownMenuContent align="start" className="w-64 max-w-[calc(100vw-2rem)]">
         <DropdownMenuLabel>{t("label")}</DropdownMenuLabel>
         {institutions.map((institution) => (
           <DropdownMenuItem key={institution.id} asChild>

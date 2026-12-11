@@ -63,7 +63,7 @@ export async function createInstitution(
     return { status: "error", message: "somethingWentWrong", values };
   }
 
-  // Opening the app next time lands in this school.
+  // Opening the app next time lands in this institution.
   await supabase.rpc("set_last_institution", { p_institution_id: data.id });
   redirect(tenantUrl(urlConfig(), data.slug, "/?created=1"));
 }

@@ -52,14 +52,14 @@ export async function acceptInvite(): Promise<AcceptInviteState> {
   }
 
   await clearInviteToken();
-  // Straight into the school they just joined, which becomes their last active one.
+  // Straight into the institution they just joined, which becomes their last active one.
   await supabase.rpc("set_last_institution", { p_institution_id: data.institution_id });
   const { data: institution } = await supabase
     .from("institutions")
     .select("slug")
     .eq("id", data.institution_id)
     .single();
-  // An absolute address in the school app, which the browser opens as a page. (A redirect to a
+  // An absolute address in the web app, which the browser opens as a page. (A redirect to a
   // route handler here, like /continue, would be fetched in the background instead.)
   redirect(
     institution

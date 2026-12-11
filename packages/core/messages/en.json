@@ -1,7 +1,7 @@
 {
   "App": {
     "name": "Learning Coral",
-    "description": "The Learning Coral app for schools, teachers, students and parents.",
+    "description": "The Learning Coral app for institutions, teachers, students and parents.",
     "skipToContent": "Skip to content"
   },
   "Common": {
@@ -87,7 +87,7 @@
       },
       "tenant": {
         "name": "lc_tenant",
-        "purpose": "On test addresses only: remembers which school you opened.",
+        "purpose": "On test addresses only: remembers which institution you opened.",
         "duration": "Until you close the browser"
       },
       "consent": {

@@ -9,12 +9,12 @@ export type UrlConfig = {
 };
 
 export const ONBOARDING_HOST_LABEL = "onboarding";
-/** Query parameter that picks the school when subdomains aren't available. */
+/** Query parameter that picks the institution when subdomains aren't available. */
 export const TENANT_QUERY_PARAM = "tenant";
 /**
- * Query parameter on a school app address that makes it sign in again through the id app, even
- * when it already has a session. The id app adds it to every link into the school app, so the
- * school app always uses the account that is signed in at the id app (someone may have switched
+ * Query parameter on a web app address that makes it sign in again through the id app, even
+ * when it already has a session. The id app adds it to every link into the web app, so the
+ * web app always uses the account that is signed in at the id app (someone may have switched
  * accounts there since).
  */
 export const SYNC_SIGN_IN_PARAM = "lc_sync";
@@ -39,7 +39,7 @@ function onSubdomain(webUrl: string, label: string) {
   return url;
 }
 
-/** Address of a school's app, e.g. https://greenfield.learningcoral.com/path. */
+/** Address of an institution's app, e.g. https://greenfield.learningcoral.com/path. */
 export function tenantUrl(config: UrlConfig, slug: string, path = "/"): string {
   if (config.tenantMode === "query") {
     const url = withPath(new URL(config.webUrl), path);
@@ -49,7 +49,7 @@ export function tenantUrl(config: UrlConfig, slug: string, path = "/"): string {
   return withPath(onSubdomain(config.webUrl, slug), path).toString();
 }
 
-/** Address of onboarding (creating a school). */
+/** Address of onboarding (creating an institution). */
 export function onboardingUrl(config: UrlConfig, path = "/"): string {
   if (config.tenantMode === "query") {
     const suffix = path === "/" ? "" : path;
@@ -58,7 +58,7 @@ export function onboardingUrl(config: UrlConfig, path = "/"): string {
   return withPath(onSubdomain(config.webUrl, ONBOARDING_HOST_LABEL), path).toString();
 }
 
-/** The same school app address, set to take over the id app's current account on arrival. */
+/** The same web app address, set to take over the id app's current account on arrival. */
 export function withSignInSync(raw: string): string {
   const url = new URL(raw);
   url.searchParams.set(SYNC_SIGN_IN_PARAM, "1");
@@ -71,7 +71,7 @@ export function idUrl(config: UrlConfig, path = "/"): string {
 }
 
 /**
- * Whether a URL belongs to the school app (a school or onboarding), so the sign-in app may send a
+ * Whether a URL belongs to the web app (an institution or onboarding), so the sign-in app may send a
  * signed-in person there. Anything else (other sites, the sign-in app, admin) is refused.
  */
 export function isWebAppUrl(config: UrlConfig, raw: string): boolean {

@@ -13,11 +13,16 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80">
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-2 px-4">
-        <Suspense fallback={<Skeleton className="h-8 w-40" />}>
-          <Switcher />
-        </Suspense>
-        <MainNav />
-        <div className="ms-auto flex items-center gap-1">
+        {/* Only the switcher shrinks; the navigation and the buttons keep their size. */}
+        <div className="flex min-w-0 shrink">
+          <Suspense fallback={<Skeleton className="h-8 w-40" />}>
+            <Switcher />
+          </Suspense>
+        </div>
+        <div className="shrink-0">
+          <MainNav />
+        </div>
+        <div className="ms-auto flex shrink-0 items-center gap-1">
           <ThemeToggle />
           <Suspense fallback={<Skeleton className="size-8 rounded-full" />}>
             <AccountArea />

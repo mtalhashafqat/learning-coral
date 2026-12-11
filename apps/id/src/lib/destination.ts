@@ -5,8 +5,8 @@ import { readInviteToken } from "./invite-cookie";
 
 /**
  * Where a signed-in person goes next: a pending invitation first, then their last active
- * school (or their first one), and onboarding when they don't belong to any school yet.
- * Addresses in the school app take over this account on arrival (see withSignInSync).
+ * institution (or their first one), and onboarding when they don't belong to any institution yet.
+ * Addresses in the web app take over this account on arrival (see withSignInSync).
  */
 export async function homeDestination(): Promise<string> {
   if (await readInviteToken()) return "/invite";

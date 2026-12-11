@@ -34,7 +34,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
 
 /**
  * The signed-in user. Everyone else goes through `onSignedOut`, which must redirect (each app
- * knows where: the sign-in page in the id app, the sign-in handoff in the school app).
+ * knows where: the sign-in page in the id app, the sign-in handoff in the web app).
  */
 export async function requireUser(onSignedOut: () => never): Promise<CurrentUser> {
   const user = await getCurrentUser();
